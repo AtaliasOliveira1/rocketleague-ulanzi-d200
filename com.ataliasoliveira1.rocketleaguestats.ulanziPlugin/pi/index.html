@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Rocket League Stats - Configuração</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #1e1f22; color: #e5e7eb; }
+    .uspi-wrapper { padding: 14px; }
+    h4 { margin: 0 0 12px; font-size: 14px; letter-spacing: .5px; color: #38bdf8; text-transform: uppercase; }
+    .campo { margin-bottom: 14px; }
+    label.titulo { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #cbd5e1; }
+    input[type="text"] {
+      width: 100%; padding: 8px 10px; font-size: 13px; color: #f8fafc;
+      background: #0f172a; border: 1px solid #334155; border-radius: 8px; outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: #38bdf8; }
+    select {
+      width: 100%; padding: 8px 10px; font-size: 13px; color: #f8fafc;
+      background: #0f172a; border: 1px solid #334155; border-radius: 8px; outline: none;
+    }
+    .dica { margin-top: 5px; font-size: 11px; line-height: 1.4; color: #94a3b8; }
+    .linha { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+    .linha input { accent-color: #0ea5e9; width: 15px; height: 15px; }
+    .salvo { height: 16px; font-size: 11px; color: #34d399; }
+    textarea {
+      width: 100%; padding: 8px; font-family: Consolas, Menlo, monospace; font-size: 10px; line-height: 1.35;
+      color: #cbd5e1; background: #0f172a; border: 1px solid #334155; border-radius: 8px; resize: vertical;
+    }
+    button {
+      padding: 5px 12px; font-size: 12px; color: #f8fafc; background: #0369a1;
+      border: 0; border-radius: 6px; cursor: pointer;
+    }
+    button:hover { background: #0284c7; }
+  </style>
+</head>
+<body>
+  <div class="uspi-wrapper">
+    <h4>Rocket League Stats</h4>
+
+    <form id="property-inspector" onsubmit="return false;">
+      <div class="campo">
+        <label class="titulo" for="playerName">Seu nome no Rocket League</label>
+        <input id="playerName" name="playerName" type="text" autocomplete="off"
+               placeholder="Ex.: Turquia-_-" />
+        <div class="dica">
+          Digite exatamente como aparece no jogo. Serve para os botões
+          <b>Meus Stats</b> e <b>Boost</b> saberem quem é você. O nome vale para
+          todos os botões do plugin (basta preencher em um deles).
+          Se deixar vazio, o plugin tenta descobrir sozinho.
+        </div>
+      </div>
+
+      <div class="campo">
+        <label class="titulo">Configuração do Rocket League</label>
+        <div class="dica" style="color: #cbd5e1; line-height: 1.6;">
+          Para o plugin funcionar, você precisa configurar o arquivo <b>TAStatsAPI.ini</b>
+          do Rocket League. Siga estes passos:
+        </div>
+        <div class="dica" style="background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid #334155; font-family: Consolas, monospace; font-size: 11px; white-space: pre; margin-top: 8px;">
+1. Abra o arquivo:
+C:\Users\Turquia\Documents\My Games\Rocket League\TAGame\Config\TAStatsAPI.ini
+
+2. Cole o texto abaixo dentro do arquivo:
+
+[TAGame.MatchStatsExporter_TA]
+Port=49123
+WebPort=49124
+PacketSendRate=10
+
+[IniVersion]
+0=1786226255.000000
+
+3. Salve o arquivo.</div>
+        <div class="dica" style="margin-top: 8px;">
+          O WebSocket fica fixo em <b>ws://127.0.0.1:49124</b>.
+        </div>
+      </div>
+
+      <div class="salvo" id="salvo"></div>
+    </form>
+
+    <div class="campo">
+      <label class="titulo" for="diag">Diagnóstico (para suporte)</label>
+      <textarea id="diag" readonly rows="8" spellcheck="false"
+                placeholder="Aguardando o plugin responder..."></textarea>
+      <div style="margin-top:6px; display:flex; gap:8px;">
+        <button type="button" id="btnAtualizar">Atualizar</button>
+        <button type="button" id="btnCopiar">Copiar tudo</button>
+        <span class="salvo" id="copiado" style="line-height:26px;"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="../libs/js/constants.js"></script>
+  <script src="../libs/js/eventEmitter.js"></script>
+  <script src="../libs/js/utils.js"></script>
+  <script src="../libs/js/ulanziApi.js"></script>
+  <script>
+    // Esta página aparece na configuração do botão dentro do Ulanzi Studio.
+    // Tudo que você digitar aqui é salvo pelo Studio e enviado ao plugin (app.js).
+    const form = document.querySelector('#property-inspector');
+    const aviso = document.querySelector('#salvo');
+    let timerAviso = null;
+
+    $UD.connect('com.ataliasoliveira1.rocketleaguestats.playerstats');
+
+    // Quando o botão abre, preenche o formulário com o que já foi salvo
+    $UD.onAdd((jsn) => { if (jsn.param) Utils.setFormValue(jsn.param, form); });
+    $UD.onParamFromApp((jsn) => { if (jsn.param) Utils.setFormValue(jsn.param, form); });
+
+    // Quando você digita ou marca algo, salva automaticamente
+    const salvar = Utils.debounce(() => {
+      $UD.sendParamFromPlugin(Utils.getFormValue(form));
+      aviso.textContent = 'Salvo ✓';
+      clearTimeout(timerAviso);
+      timerAviso = setTimeout(() => { aviso.textContent = ''; }, 1500);
+    }, 400);
+
+    form.addEventListener('input', salvar);
+    form.addEventListener('change', salvar);
+
+    // ----- Diagnóstico: o plugin envia os contadores e a última mensagem do jogo -----
+    const caixa = document.querySelector('#diag');
+    const copiado = document.querySelector('#copiado');
+
+    function pedirDiagnostico() {
+      try { $UD.sendToPlugin({ pedir: 'diag' }); } catch (e) { /* ignora */ }
+    }
+    $UD.onSendToPropertyInspector((jsn) => {
+      if (jsn.payload && jsn.payload.diag) caixa.value = JSON.stringify(jsn.payload.diag, null, 2);
+    });
+    document.querySelector('#btnAtualizar').addEventListener('click', pedirDiagnostico);
+    document.querySelector('#btnCopiar').addEventListener('click', () => {
+      caixa.focus();
+      caixa.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { /* ignora */ }
+      copiado.textContent = ok ? 'Copiado ✓' : 'Selecione o texto e use Ctrl+C';
+      setTimeout(() => { copiado.textContent = ''; }, 2500);
+    });
+    $UD.onConnected(() => { pedirDiagnostico(); });
+    setInterval(pedirDiagnostico, 2000); // atualiza sozinho enquanto a tela está aberta
+  </script>
+</body>
+</html>

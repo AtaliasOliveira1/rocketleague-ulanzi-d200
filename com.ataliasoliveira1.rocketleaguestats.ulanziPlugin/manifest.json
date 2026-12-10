@@ -1,0 +1,113 @@
+{
+  "UUID": "com.ataliasoliveira1.rocketleaguestats",
+  "Name": "Rocket League Stats",
+  "Version": "1.0.0",
+  "Author": "Atalias Lô-Amí",
+  "Description": "Live Rocket League telemetry via WebSocket (placar, tempo, stats, boost, eventos)",
+  "Category": "Games",
+  "Icon": "icon.png",
+  "URL": "https://github.com/AtaliasOliveira1/ulanzideck-rocket-league-stats",
+  "CodePath": "plugin/app.html",
+  "Type": "JavaScript",
+  "SupportedInMultiActions": false,
+  "Actions": [
+    {
+      "Name": "Placar",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.score",
+      "Icon": "icons/score.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/score.png"
+        }
+      ],
+      "Tooltip": "Placar atual (Azul vs Laranja)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Tempo",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.time",
+      "Icon": "icons/time.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/time.png"
+        }
+      ],
+      "Tooltip": "Tempo de jogo atual",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Meus Stats",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.playerstats",
+      "Icon": "icons/playerstats.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/playerstats.png"
+        }
+      ],
+      "Tooltip": "Estatísticas do seu jogador (pontos, gols, assistências)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Boost",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.boost",
+      "Icon": "icons/boost.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/boost.png"
+        }
+      ],
+      "Tooltip": "Nível de boost atual do seu jogador",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Eventos",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.events",
+      "Icon": "icons/events.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/events.png"
+        }
+      ],
+      "Tooltip": "Feed de eventos (gols, toques na bola, fim de jogo)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinVersion": "10.15"
+    },
+    {
+      "Platform": "windows",
+      "MinVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinVersion": "3.0.11"
+  }
+}
