@@ -3,8 +3,7 @@
   "screenshots": [
     "resources/screenshot.png"
   ],
-  "longDescription": "Acompanhe o status da partida em tempo real no 
-  Rocket League!",
+  "longDescription": "Acompanhe o status da partida em tempo real no Rocket League!",
   "deviceTypes": ["deck"],
   "tags": ["jogos", "games", "stats", "realtime", "dial", "app", "popup"]
 }
