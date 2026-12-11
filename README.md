@@ -1,0 +1,190 @@
+# 🚀 Rocket League Stats - Plugin Ulanzi
+
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+Acompanhe o status da partida em tempo real no Rocket League diretamente no seu Ulanzi Deck! 🎮⚽
+
+---
+
+## 📸 Prévia dos Botões
+
+![Prévia dos Botões](https://i.postimg.cc/g2yRTgfx/previa-botoes.png)
+
+---
+
+## ✨ Funcionalidades
+
+| Botão | Descrição |
+|-------|-----------|
+| 🏆 **Placar** | Placar atual (Azul vs Laranja) |
+| 🔵 **Placar Azul** | Só os gols do time azul, em um número grande. Pisca quando o azul faz gol |
+| 🟠 **Placar Laranja** | Só os gols do time laranja, em um número grande. Pisca quando o laranja faz gol |
+| ⏱️ **Tempo** | Tempo de jogo atual, arena e velocidade da bola (km/h) |
+| 📊 **Meus Stats** | Estatísticas do seu jogador (pontos, gols, assistências) |
+| 🔋 **Boost** | Nível de boost atual do seu jogador |
+| 🔵 **Boost Azul** | Média de boost do time azul + uma barra por jogador (veja a observação abaixo) |
+| 🟠 **Boost Laranja** | Média de boost do time laranja + uma barra por jogador (veja a observação abaixo) |
+| 🧤 **Defesas** | Total de defesas de cada time, última defesa e um aviso grande quando alguém defende |
+| 📢 **Eventos** | Feed de eventos (gols, defesas, toques na bola, fim de jogo) |
+
+> ⚠️ **Sobre o Boost Azul / Boost Laranja:** o Rocket League só envia o boost do **seu** carro.
+> O boost de colegas e adversários só é enviado quando você está em **modo espectador**.
+> Jogando normalmente, o botão do seu time mostra só o seu boost (“MÉDIA · 1 DE 3”) e o do
+> time adversário mostra “INDISPONÍVEL”. Como espectador, os dois mostram a média completa.
+
+---
+
+## 🛠️ Requisitos
+
+- **Ulanzi Studio** (versão 3.0.11 ou superior)
+- **Rocket League** instalado
+- **Ulanzi Deck** ou dispositivo compatível
+
+---
+
+## ⚙️ Configuração do Rocket League
+
+Para o plugin funcionar, você precisa configurar o arquivo `TAStatsAPI.ini` do Rocket League.
+
+### Passo 1: Localizar o arquivo
+
+Abra o arquivo no caminho:
+```
+Documents\My Games\Rocket League\TAGame\Config\TAStatsAPI.ini
+```
+
+### Passo 2: Editar o arquivo
+
+Apague todo o conteúdo e cole o seguinte texto:
+
+```ini
+[TAGame.MatchStatsExporter_TA]
+Port=49123
+WebPort=49124
+PacketSendRate=10
+
+[IniVersion]
+0=1786226255.000000
+```
+
+### Passo 3: Salvar
+
+Salve o arquivo. O WebSocket fica fixo em `ws://127.0.0.1:49124`.
+
+---
+
+## 📦 Instalação
+
+### Manual
+
+1. Baixe a versão mais recente do plugin
+2. Copie a pasta `com.ataliasoliveira1.rocketleaguestats.ulanziPlugin` para:
+   - **Windows**: `%APPDATA%\Ulanzi\Plugins\`
+   - **macOS**: `~/Library/Application Support/Ulanzi/Plugins/`
+3. Reinicie o Ulanzi Studio
+
+---
+
+## 🎮 Como Usar
+
+1. **Configure o Rocket League** seguindo os passos acima
+2. **Instale o plugin** no Ulanzi Studio
+3. **Arraste os botões** para o seu deck:
+   - Placar (ou **Placar Azul** e **Placar Laranja**, um número em cada botão)
+   - Tempo
+   - Meus Stats
+   - Boost (ou **Boost Azul** e **Boost Laranja**, para o boost por time)
+   - Defesas
+   - Eventos
+4. **Configure seu nome** (opcional):
+   - Preencha o campo "Nome do Jogador" com seu nome no jogo
+5. **Abra o Rocket League** e aproveite!
+
+---
+
+## 🔧 Configuração do Jogador
+
+Para que o botão "Meus Stats" mostre seus dados corretamente, você pode configurar seu nome:
+
+1. No Ulanzi Studio, clique com botão direito no botão desejado
+2. Acesse as configurações (ícone de engrenagem)
+3. Preencha o campo **Nome do Jogador** com seu nome exato no Rocket League
+
+Se não configurar, o plugin tentará identificar você automaticamente pelo foco da câmera ou pelo único jogador humano na partida.
+
+---
+
+## 📊 Indicadores de Conexão
+
+Cada botão possui um indicador no canto superior direito:
+
+| Cor | Status |
+|-----|--------|
+| 🟢 **Verde** | Conectado e recebendo dados da partida |
+| 🟡 **Amarelo** | Conectado, mas sem partida ativa |
+| 🔴 **Vermelho** | Desconectado do jogo |
+
+---
+
+## 🐛 Solução de Problemas
+
+### O plugin não mostra dados
+
+1. Verifique se o Rocket League está aberto
+2. Confirme se o arquivo `TAStatsAPI.ini` foi configurado corretamente
+3. Verifique se o WebSocket está na porta `49124`
+4. Reinicie o Rocket League após configurar o arquivo
+
+### Conexão caindo frequentemente
+
+- Verifique se não há outro programa usando a porta `49124`
+- Tente reiniciar o Ulanzi Studio
+- Verifique se o Rocket League está atualizado
+
+### Nome do jogador não aparece
+
+- Certifique-se de que o nome está exatamente igual ao do jogo
+- O nome é sensível a maiúsculas/minúsculas
+- Se não configurar, o plugin usa detecção automática
+
+---
+
+## 🏗️ Desenvolvimento
+
+Este plugin é desenvolvido em JavaScript e utiliza:
+- WebSocket para comunicação com o Rocket League Stats API
+- Canvas API para renderização nos botões
+- Ulanzi API para integração com o deck
+
+---
+
+## 📝 Informações
+
+- **Autor**: Atalias Lô-Amí
+- **Versão**: 1.0.0
+- **Categoria**: Jogos
+- **Repositório**: [GitHub](https://github.com/AtaliasOliveira1/ulanzideck-rocket-league-stats)
+
+---
+
+## 📄 Licença
+
+Este projeto está licenciado sob a Licença MIT.
+
+---
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Sinta-se à vontade para abrir issues e pull requests.
+
+---
+
+<div align="center">
+
+**Feito com ❤️ para a comunidade de Rocket League**
+
+[⬆ Voltar ao topo](#-rocket-league-stats---plugin-ulanzi)
+
+</div>

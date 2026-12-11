@@ -19,7 +19,7 @@ const URL_PADRAO = 'ws://127.0.0.1:49124';
 const TEMPO_RECONEXAO_MS = 2000;   // se cair a conexão, tenta de novo a cada 2s
 const INTERVALO_DESENHO_MS = 200;  // no máximo ~5 redesenhos por segundo
 const TAMANHO = 144;               // tamanho do ícone do botão (144x144 pixels)
-const UU_PARA_KMH = 0.036;         // o jogo envia velocidade em "unidades/segundo"
+const UU_PARA_KMH = 1;             // o jogo JÁ envia a velocidade em km/h (os valores reais do seu jogo provam isso)
 
 // ---------------------------------------------------------------------
 // CORES E FONTES (as mesmas do dashboard HTML)
@@ -104,6 +104,11 @@ const dados = {
 
   eventos: [],         // feed ao vivo (mais novo primeiro)
   toast: null,         // aviso grande (gol / fim de partida) por 4,5 segundos
+
+  // --- Defesas ---
+  savesPorJogador: {}, // contador "Saves" de cada jogador (para perceber quando alguém defende)
+  ultimaDefesa: null,  // { nome, time, epica, quando } da defesa mais recente
+  defesaToast: null,   // aviso grande de defesa por 4,5 segundos
 
   nomeConfigurado: '', // seu nome, vindo da configuração do botão no Ulanzi Studio
 };
@@ -316,6 +321,7 @@ function processarMensagem(msg) {
       dados.arena = jogo.Arena || '';
       if (jogo.Ball && jogo.Ball.Speed !== undefined) dados.bolaKmh = jogo.Ball.Speed * UU_PARA_KMH;
       dados.alvo = jogo.Target && jogo.Target.Name ? jogo.Target : null;
+      detectarDefesas();
       break;
     }
 
@@ -328,6 +334,9 @@ function processarMensagem(msg) {
     case 'MatchInitialized':
       dados.eventos = [];
       dados.temVencedor = false;
+      dados.savesPorJogador = {};
+      dados.ultimaDefesa = null;
+      dados.defesaToast = null;
       break;
 
     case 'BallHit': {
@@ -348,13 +357,21 @@ function processarMensagem(msg) {
       const uu = d.GoalSpeed || d.BallSpeed || (d.Ball && d.Ball.Speed);
       const velTxt = uu ? ' a ' + Math.round(uu * UU_PARA_KMH) + ' km/h' : '';
       adicionarEvento('GOL: ' + nome, corDoTime(autor.TeamNum), 'gol');
-      mostrarToast('GOL!', nome, time + velTxt, autor.TeamNum);
+      if (!dados.replay) {
+        mostrarToast('GOL!', nome, time + velTxt, autor.TeamNum);
+      }
       break;
     }
 
     case 'StatfeedEvent': {
       // Defesa, demolição, assistência, etc.
       const alvo = d.MainTarget || {};
+      const rotulo = String(d.EventName || '') + ' ' + String(d.Type || '');
+      if (/save|defesa/i.test(rotulo)) {
+        // Defesa (ou defesa épica): vai para o botão "Defesas" e para o feed
+        registrarDefesa(alvo.Name || 'Jogador', alvo.TeamNum, /epic|épic/i.test(rotulo));
+        break;
+      }
       adicionarEvento((d.Type || d.EventName || 'Evento') + ': ' + (alvo.Name || ''), corDoTime(alvo.TeamNum), 'stat');
       break;
     }
@@ -375,6 +392,9 @@ function processarMensagem(msg) {
       dados.segundos = null;
       dados.alvo = null;
       dados.temVencedor = false;
+      dados.savesPorJogador = {};
+      dados.ultimaDefesa = null;
+      dados.defesaToast = null;
       break;
   }
 }
@@ -410,6 +430,71 @@ function nomeDoTime(numeroDoTime) {
   if (numeroDoTime === 0) return 'Time Azul';
   if (numeroDoTime === 1) return 'Time Laranja';
   return 'um time';
+}
+
+// ---------------------------------------------------------------------
+// DEFESAS
+// Duas fontes avisam de uma defesa, e usamos as duas para não perder nenhuma:
+//   a) o evento "StatfeedEvent" do jogo (diz também se foi defesa épica)
+//   b) o contador "Saves" de cada jogador, que sobe quando ele defende
+// Se as duas chegarem para a mesma defesa, contamos uma vez só.
+// ---------------------------------------------------------------------
+function registrarDefesa(nome, numeroDoTime, epica) {
+  const agora = Date.now();
+  const anterior = dados.ultimaDefesa;
+
+  // Mesma defesa avisada pelas duas fontes: só atualiza (por ex. marca como épica)
+  if (anterior && anterior.nome === nome && agora - anterior.quando < 2500) {
+    if (epica && !anterior.epica) {
+      anterior.epica = true;
+      if (dados.defesaToast) dados.defesaToast.epica = true;
+    }
+    return;
+  }
+
+  dados.ultimaDefesa = { nome, time: numeroDoTime, epica: !!epica, quando: agora };
+  adicionarEvento((epica ? 'Defesa épica: ' : 'Defesa: ') + nome, corDoTime(numeroDoTime), 'defesa');
+  if (!dados.replay) {
+    dados.defesaToast = { nome, time: numeroDoTime, epica: !!epica, ate: agora + 4500 };
+    setTimeout(pedirRedesenho, 4700); // redesenha quando o aviso expirar
+  }
+}
+
+// Compara o "Saves" de cada jogador com o da atualização anterior
+function detectarDefesas() {
+  const anterior = dados.savesPorJogador;
+  const jaTinhaBase = Object.keys(anterior).length > 0; // na 1ª atualização só guardamos os números
+  const atual = {};
+  for (const p of dados.jogadores) {
+    const saves = Number(p.Saves) || 0;
+    atual[p.Name] = saves;
+    if (jaTinhaBase && anterior[p.Name] !== undefined && saves > anterior[p.Name]) {
+      registrarDefesa(p.Name, p.TeamNum, false);
+    }
+  }
+  dados.savesPorJogador = atual;
+}
+
+function defesaToastAtivo() {
+  return dados.defesaToast && Date.now() < dados.defesaToast.ate ? dados.defesaToast : null;
+}
+
+// Total de defesas de um time (soma do "Saves" dos jogadores dele)
+function defesasDoTime(numeroDoTime) {
+  return dados.jogadores
+    .filter((p) => p.TeamNum === numeroDoTime)
+    .reduce((soma, p) => soma + (Number(p.Saves) || 0), 0);
+}
+
+// Placar de um time (0 = azul, 1 = laranja)
+function placarDoTime(numeroDoTime) {
+  const t = dados.times.find((x) => x.TeamNum === numeroDoTime) || dados.times[numeroDoTime];
+  return t ? Number(t.Score) || 0 : 0;
+}
+
+function nomeDoTimeNaPartida(numeroDoTime) {
+  const t = dados.times.find((x) => x.TeamNum === numeroDoTime) || dados.times[numeroDoTime];
+  return String((t && t.Name) || (numeroDoTime === 0 ? 'AZUL' : 'LARANJA')).toUpperCase();
 }
 
 // Descobre quem é "você" na lista de jogadores:
@@ -565,7 +650,7 @@ function cabecalho(ctx, titulo, op = {}) {
   }
   texto(ctx, titulo, x, 14, {
     fonte: FONTE_DISPLAY, peso: 600, tamanho: 11, cor: op.cor || COR.cinza,
-    alinhar: 'left', espaco: 1.5, largura: 92,
+    alinhar: 'left', espaco: 1.5, largura: op.ponto ? 92 : 108,
   });
   indicadorConexao(ctx);
 }
@@ -638,6 +723,115 @@ function desenharToast(ctx, t) {
   texto(ctx, t.titulo, 72, 52, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 38, cor: COR.branco, espaco: 1, brilho: cor, blur: 16, largura: 120 });
   texto(ctx, cortar(t.sub, 16), 72, 88, { tamanho: 16, peso: 600, cor: COR.branco, largura: 120 });
   if (t.sub2) texto(ctx, t.sub2, 72, 112, { tamanho: 11, cor: COR.cinzaClaro, peso: 500, largura: 120 });
+}
+
+// ----- Placar de UM time só (um botão para cada número) -----
+function desenharPlacarTime(ctx, n) {
+  // Quando ESTE time faz gol (ou vence a partida), o botão pisca com o aviso grande
+  const toast = toastAtivo();
+  if (toast && toast.time === n) return desenharToast(ctx, toast);
+
+  const azul = n === 0;
+  const cor = azul ? COR.azul : COR.laranja;
+  const brilho = azul ? 'rgba(56,189,248,0.7)' : 'rgba(251,146,60,0.7)';
+
+  fundoBase(ctx);
+  cabecalho(ctx, azul ? 'PLACAR AZUL' : 'PLACAR LARANJA', { cor });
+  painel(ctx, 8, 28, 128, 92, {
+    raio: 16,
+    brilho: azul ? 'rgba(14,165,233,0.35)' : 'rgba(249,115,22,0.35)',
+    borda: azul ? 'rgba(56,189,248,0.50)' : 'rgba(251,146,60,0.50)',
+  });
+  texto(ctx, 'GOLS', 72, 42, { fonte: FONTE_DISPLAY, tamanho: 9, cor, espaco: 2, peso: 700 });
+  texto(ctx, placarDoTime(n), 72, 78, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 64, cor, brilho, largura: 112 });
+  texto(ctx, nomeDoTimeNaPartida(n), 72, 108, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 13, largura: 112 });
+  texto(ctx, nomeDaPlaylist(), 72, 132, { tamanho: 10, cor: COR.cinza, peso: 500, largura: 128 });
+}
+
+// ----- Boost de UM time (média + uma barra por jogador) -----
+// IMPORTANTE: o jogo só envia o campo "Boost" do SEU carro (e de todos os carros
+// quando você está como espectador). Por isso a tela explica quando faltam dados.
+function desenharBoostTime(ctx, n) {
+  const azul = n === 0;
+  const cor = azul ? COR.azul : COR.laranja;
+
+  fundoBase(ctx);
+  cabecalho(ctx, azul ? 'BOOST AZUL' : 'BOOST LARANJA', { cor });
+
+  const equipe = dados.jogadores.filter((p) => p.TeamNum === n).slice(0, 4);
+  const comBoost = equipe.filter((p) => typeof p.Boost === 'number');
+
+  if (comBoost.length === 0) {
+    texto(ctx, equipe.length === 0 ? 'SEM JOGADORES' : 'INDISPONÍVEL', 72, 52, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 16, cor: COR.ambar, espaco: 1 });
+    texto(ctx, 'O jogo só envia o boost', 72, 82, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
+    texto(ctx, 'de jogadores', 72, 96, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
+    texto(ctx, 'na mesma equipe', 72, 110, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
+    return;
+  }
+
+  const media = Math.round(comBoost.reduce((soma, p) => soma + p.Boost, 0) / comBoost.length);
+  const completo = comBoost.length === equipe.length;
+  const corMedia = media > 30 ? COR.ambar : COR.rosaForte;
+
+  texto(ctx, media + '%', 72, 46, {
+    fonte: FONTE_DISPLAY, peso: 700, tamanho: 34, cor: corMedia, largura: 100,
+    brilho: media > 30 ? 'rgba(251,191,36,0.55)' : 'rgba(244,63,94,0.55)',
+  });
+  texto(ctx, completo ? 'MÉDIA DA EQUIPE' : 'MÉDIA · ' + comBoost.length + ' DE ' + equipe.length, 72, 66, {
+    fonte: FONTE_DISPLAY, peso: 600, tamanho: 9, cor: completo ? COR.cinza : COR.ambar, espaco: 1,
+  });
+
+  equipe.forEach((p, i) => {
+    const y = 84 + i * 15;
+    const tem = typeof p.Boost === 'number';
+    const v = tem ? Math.min(100, Math.max(0, Math.round(p.Boost))) : 0;
+    const corBarra = v > 30 ? COR.ambar : COR.rosaForte;
+
+    texto(ctx, cortar(p.Name, 10), 8, y, { tamanho: 9, cor: COR.cinzaClaro, alinhar: 'left', largura: 52, peso: 500 });
+    painel(ctx, 62, y - 4, 58, 8, { raio: 4, fundo: '#1e293b', borda: null });
+    if (v > 0) {
+      ctx.save();
+      ctx.shadowColor = corBarra;
+      ctx.shadowBlur = 5;
+      caminhoArredondado(ctx, 62, y - 4, Math.max((58 * v) / 100, 5), 8, 4);
+      ctx.fillStyle = corBarra;
+      ctx.fill();
+      ctx.restore();
+    }
+    texto(ctx, tem ? v : '--', 136, y, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 10, cor: tem ? COR.branco : COR.cinzaEscuro, alinhar: 'right', largura: 14 });
+  });
+}
+
+// ----- Defesas: contagem de cada time + aviso grande quando alguém defende -----
+function desenharDefesas(ctx) {
+  const aviso = defesaToastAtivo();
+  if (aviso) {
+    return desenharToast(ctx, {
+      titulo: aviso.epica ? 'DEFESA ÉPICA!' : 'DEFESA!',
+      sub: aviso.nome,
+      sub2: nomeDoTime(aviso.time),
+      time: aviso.time,
+    });
+  }
+
+  fundoBase(ctx);
+  cabecalho(ctx, 'DEFESAS');
+
+  painel(ctx, 7, 28, 62, 66, { brilho: 'rgba(14,165,233,0.35)', borda: 'rgba(56,189,248,0.50)' });
+  texto(ctx, 'AZUL', 38, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.azul, espaco: 1.5, peso: 700 });
+  texto(ctx, defesasDoTime(0), 38, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 36, cor: COR.azul, brilho: 'rgba(56,189,248,0.7)', largura: 54 });
+
+  painel(ctx, 75, 28, 62, 66, { brilho: 'rgba(249,115,22,0.35)', borda: 'rgba(251,146,60,0.50)' });
+  texto(ctx, 'LARANJA', 106, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.laranja, espaco: 1.5, peso: 700 });
+  texto(ctx, defesasDoTime(1), 106, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 36, cor: COR.laranja, brilho: 'rgba(251,146,60,0.7)', largura: 54 });
+
+  texto(ctx, 'ÚLTIMA DEFESA', 72, 109, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.cinza, espaco: 1.5, peso: 600 });
+  const ultima = dados.ultimaDefesa;
+  if (ultima) {
+    texto(ctx, (ultima.epica ? '★ ' : '') + cortar(ultima.nome, 16), 72, 126, { tamanho: 13, cor: corDoTime(ultima.time), peso: 600, largura: 128 });
+  } else {
+    texto(ctx, 'nenhuma ainda', 72, 126, { tamanho: 11, cor: COR.cinzaEscuro, peso: 500 });
+  }
 }
 
 // ----- Cada tipo de botão tem sua função de desenho -----
@@ -791,6 +985,13 @@ const DESENHOS = {
       texto(ctx, e.hora, 135, y, { tamanho: 8, cor: COR.cinzaEscuro, alinhar: 'right', peso: 500 });
     });
   },
+
+  // ===== NOVOS BOTÕES =====
+  scoreblue(ctx) { desenharPlacarTime(ctx, 0); },
+  scoreorange(ctx) { desenharPlacarTime(ctx, 1); },
+  boostblue(ctx) { desenharBoostTime(ctx, 0); },
+  boostorange(ctx) { desenharBoostTime(ctx, 1); },
+  saves(ctx) { desenharDefesas(ctx); },
 };
 
 // ---------------------------------------------------------------------
@@ -801,6 +1002,8 @@ const ACTIONS = {};
 // Título mostrado no topo de cada botão (na tela de espera)
 const TITULOS = {
   score: 'PLACAR', time: 'TEMPO', playerstats: 'MEUS STATS', boost: 'BOOST', events: 'FEED AO VIVO',
+  scoreblue: 'PLACAR AZUL', scoreorange: 'PLACAR LARANJA',
+  boostblue: 'BOOST AZUL', boostorange: 'BOOST LARANJA', saves: 'DEFESAS',
 };
 
 class RocketLeagueButton {
@@ -958,7 +1161,7 @@ function montarDiagnostico() {
   }
 
   return {
-    versao: 'diag-10',
+    versao: 'diag-11',
     endereco: dados.urlAtual,
     conectado: dados.conectado,
     partidaAtiva: dados.partidaAtiva,

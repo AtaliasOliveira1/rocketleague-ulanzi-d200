@@ -1,9 +1,9 @@
 {
   "UUID": "com.ataliasoliveira1.rocketleaguestats",
   "Name": "Rocket League Stats",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Author": "Atalias Lô-Amí",
-  "Description": "Live Rocket League telemetry via WebSocket (placar, tempo, stats, boost, eventos)",
+  "Description": "Acompanhe o status da partida em tempo real no Rocket League! (placar, placar por time, tempo, stats, boost, boost por time, defesas, eventos)",
   "Category": "Games",
   "Icon": "icon.png",
   "URL": "https://github.com/AtaliasOliveira1/ulanzideck-rocket-league-stats",
@@ -92,6 +92,91 @@
         }
       ],
       "Tooltip": "Feed de eventos (gols, toques na bola, fim de jogo)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Placar Azul",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.scoreblue",
+      "Icon": "icons/scoreblue.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/scoreblue.png"
+        }
+      ],
+      "Tooltip": "Gols do time azul (um número grande, pisca quando o azul faz gol)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Placar Laranja",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.scoreorange",
+      "Icon": "icons/scoreorange.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/scoreorange.png"
+        }
+      ],
+      "Tooltip": "Gols do time laranja (um número grande, pisca quando o laranja faz gol)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Boost Azul",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.boostblue",
+      "Icon": "icons/boostblue.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/boostblue.png"
+        }
+      ],
+      "Tooltip": "Boost do time azul (o jogo só envia o boost de outros jogadores no modo espectador)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Boost Laranja",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.boostorange",
+      "Icon": "icons/boostorange.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/boostorange.png"
+        }
+      ],
+      "Tooltip": "Boost do time laranja (o jogo só envia o boost de outros jogadores no modo espectador)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Defesas",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.saves",
+      "Icon": "icons/saves.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/saves.png"
+        }
+      ],
+      "Tooltip": "Defesas de cada time e aviso quando alguém defende",
       "SupportedInMultiActions": false,
       "DisableAutomaticStates": true,
       "PropertyInspectorPath": "pi/index.html"
