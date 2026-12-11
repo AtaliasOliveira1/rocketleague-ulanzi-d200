@@ -81,8 +81,8 @@ Salve o arquivo. O WebSocket fica fixo em `ws://127.0.0.1:49124`.
 
 1. Baixe a versão mais recente do plugin
 2. Copie a pasta `com.ataliasoliveira1.rocketleaguestats.ulanziPlugin` para:
-   - **Windows**: `%APPDATA%\Ulanzi\Plugins\`
-   - **macOS**: `~/Library/Application Support/Ulanzi/Plugins/`
+  - **Windows**: `%APPDATA%\Ulanzi\Plugins\`
+  - **macOS**: `~/Library/Application Support/Ulanzi/Plugins/`
 3. Reinicie o Ulanzi Studio
 
 ---
@@ -92,14 +92,14 @@ Salve o arquivo. O WebSocket fica fixo em `ws://127.0.0.1:49124`.
 1. **Configure o Rocket League** seguindo os passos acima
 2. **Instale o plugin** no Ulanzi Studio
 3. **Arraste os botões** para o seu deck:
-   - Placar (ou **Placar Azul** e **Placar Laranja**, um número em cada botão)
-   - Tempo
-   - Meus Stats
-   - Boost (ou **Boost Azul** e **Boost Laranja**, para o boost por time)
-   - Defesas
-   - Eventos
+  - Placar (ou **Placar Azul** e **Placar Laranja**, um número em cada botão)
+  - Tempo
+  - Meus Stats
+  - Boost (ou **Boost Azul** e **Boost Laranja**, para o boost por time)
+  - Defesas
+  - Eventos
 4. **Configure seu nome** (opcional):
-   - Preencha o campo "Nome do Jogador" com seu nome no jogo
+  - Preencha o campo "Nome do Jogador" com seu nome no jogo
 5. **Abra o Rocket League** e aproveite!
 
 ---
