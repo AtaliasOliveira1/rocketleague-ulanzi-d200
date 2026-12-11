@@ -3,7 +3,7 @@
   "screenshots": [
     "resources/screenshot.png"
   ],
-  "longDescription": "Acompanhe o status da partida em tempo real no Rocket League!",
+  "longDescription": "Acompanhe o status da partida em tempo real no Rocket League!\n\nConfiguração do Rocket League\nPara o plugin funcionar, você precisa configurar o arquivo TAStatsAPI.ini do Rocket League. Siga estes passos:\n\n1. Abra o arquivo:\nDocuments\\My Games\\Rocket League\\TAGame\\Config\\TAStatsAPI.ini\n\n2. Apague tudo e cole o texto abaixo dentro do arquivo:\n\n[TAGame.MatchStatsExporter_TA]\nPort=49123\nWebPort=49124\nPacketSendRate=10\n\n[IniVersion]\n0=1786226255.000000\n\n3. Salve o arquivo.\nO WebSocket fica fixo em ws://127.0.0.1:49124.\nPronto! Já está configurado.\nAbra o jogo e aproveite!",
   "deviceTypes": ["deck"],
   "tags": ["jogos", "games", "stats", "realtime", "dial", "app", "popup"]
 }
