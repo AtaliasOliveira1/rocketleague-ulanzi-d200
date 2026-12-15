@@ -1,6 +1,6 @@
 # 🚀 Rocket League Stats - Plugin Ulanzi
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.2-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -22,17 +22,37 @@ Acompanhe o status da partida em tempo real no Rocket League diretamente no seu 
 | 🔵 **Placar Azul** | Só os gols do time azul, em um número grande. Pisca quando o azul faz gol |
 | 🟠 **Placar Laranja** | Só os gols do time laranja, em um número grande. Pisca quando o laranja faz gol |
 | ⏱️ **Tempo** | Tempo de jogo atual, arena e velocidade da bola (km/h) |
+| ⚽ **Velocidade da Bola** | Velocidade da bola em **tempo real** (km/h), com a cor do último time que tocou nela, uma barra de velocidade e o **máximo da partida** |
 | 📊 **Meus Stats** | Estatísticas do seu jogador (pontos, gols, assistências) |
 | 🔋 **Boost** | Nível de boost atual do seu jogador |
 | 🔵 **Boost Azul** | Média de boost do time azul + uma barra por jogador (veja a observação abaixo) |
 | 🟠 **Boost Laranja** | Média de boost do time laranja + uma barra por jogador (veja a observação abaixo) |
-| 🧤 **Defesas** | Total de defesas de cada time, última defesa e um aviso grande quando alguém defende |
+| 🧤 **Defesas** | Total de defesas de cada time, última defesa e um aviso grande quando alguém defende. **Aperte o botão** para ver o histórico com os nomes |
 | 📢 **Eventos** | Feed de eventos (gols, defesas, toques na bola, fim de jogo) |
 
 > ⚠️ **Sobre o Boost Azul / Boost Laranja:** o Rocket League só envia o boost do **seu** carro.
 > O boost de colegas e adversários só é enviado quando você está em **modo espectador**.
 > Jogando normalmente, o botão do seu time mostra só o seu boost (“MÉDIA · 1 DE 3”) e o do
 > time adversário mostra “INDISPONÍVEL”. Como espectador, os dois mostram a média completa.
+
+### 🧤 Histórico de defesas
+
+Aperte o botão **Defesas** durante a partida:
+
+- **1º toque:** abre o histórico, com a cor do time, o **nome de quem defendeu** e o relógio da partida naquele momento (★ marca defesa épica). Mostra 5 por página, da mais nova para a mais antiga.
+- **Próximos toques:** passam para a página seguinte. Depois da última página, o botão volta ao resumo.
+- **Sem tocar por 10 segundos**, ele volta sozinho ao resumo.
+- Quando alguém defende, o aviso grande aparece na hora, mesmo com o histórico aberto.
+- O histórico guarda as últimas 50 defesas e é zerado quando uma nova partida começa.
+
+### 🌐 Idioma dos botões (português / inglês)
+
+Na configuração de **qualquer botão** do plugin (no Ulanzi Studio) existe o campo **Idioma dos botões**:
+
+- Escolha **Português** ou **English**. A mudança vale para **todos** os botões do plugin, na hora, e fica **salva**: ao reabrir o Ulanzi Studio o idioma escolhido continua.
+- Se você nunca escolher, o padrão é **português**.
+- A própria tela de configuração também muda de idioma.
+- O nome do time (Azul/Laranja ou Blue/Orange) acompanha o idioma. Nomes personalizados de times (por exemplo em torneios) são mantidos como o jogo enviar.
 
 ---
 
@@ -94,13 +114,15 @@ Salve o arquivo. O WebSocket fica fixo em `ws://127.0.0.1:49124`.
 3. **Arraste os botões** para o seu deck:
   - Placar (ou **Placar Azul** e **Placar Laranja**, um número em cada botão)
   - Tempo
+  - **Velocidade da Bola**
   - Meus Stats
   - Boost (ou **Boost Azul** e **Boost Laranja**, para o boost por time)
-  - Defesas
+  - Defesas (aperte para ver o histórico)
   - Eventos
 4. **Configure seu nome** (opcional):
   - Preencha o campo "Nome do Jogador" com seu nome no jogo
-5. **Abra o Rocket League** e aproveite!
+5. **Escolha o idioma** dos botões (opcional): português ou inglês, no campo "Idioma dos botões"
+6. **Abra o Rocket League** e aproveite!
 
 ---
 
@@ -163,7 +185,7 @@ Este plugin é desenvolvido em JavaScript e utiliza:
 ## 📝 Informações
 
 - **Autor**: Atalias Lô-Amí
-- **Versão**: 1.0.0
+- **Versão**: 1.0.2
 - **Categoria**: Jogos
 - **Repositório**: [GitHub](https://github.com/AtaliasOliveira1/ulanzideck-rocket-league-stats)
 

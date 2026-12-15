@@ -64,6 +64,119 @@ const PLAYLISTS = {
   34: 'Torneio Oficial',
 };
 
+
+const ARENAS_EN = {
+  cs_day_p: 'Champions Field (Day)', cs_night_p: 'Champions Field (Night)',
+  stadium_p: 'DFH Stadium', stadium_foggy_p: 'DFH Stadium (Foggy)',
+  stadium_race_day_p: 'DFH Stadium (Race)', park_p: 'Beckwith Park',
+  park_night_p: 'Beckwith Park (Midnight)', park_rainy_p: 'Beckwith Park (Rainy)',
+  utopiastadium_p: 'Utopia Coliseum', utopiastadium_dusk_p: 'Utopia Coliseum (Dusk)',
+  utopiastadium_snow_p: 'Utopia Coliseum (Snowy)', wasteland_p: 'Wasteland',
+  wasteland_night_p: 'Wasteland (Night)', neotokyo_standard_p: 'Neo Tokyo',
+  aqua_p: 'Aquadome', farm_p: 'Farmstead', saltyshores_p: 'Salty Shores',
+  chinatown_p: 'Forbidden Temple', mannfield_p: 'Mannfield',
+  mannfield_night_p: 'Mannfield (Night)', eurostadium_p: 'Mannfield',
+};
+
+const PLAYLISTS_EN = {
+  1: 'Duel 1v1 (Casual)', 2: 'Doubles 2v2 (Casual)', 3: 'Standard 3v3 (Casual)',
+  4: 'Chaos 4v4', 6: 'Private Match / Exhibition', 10: 'Duel 1v1 (Competitive)',
+  11: 'Doubles 2v2 (Competitive)', 13: 'Standard 3v3 (Competitive)',
+  27: 'Hoops (Basketball)', 28: 'Rumble', 29: 'Dropshot', 30: 'Snow Day (Hockey)',
+  34: 'Official Tournament',
+};
+
+// ---------------------------------------------------------------------
+// TEXTOS DOS BOTÕES (português e inglês)
+// O idioma é escolhido na configuração de qualquer botão, no Ulanzi Studio.
+// Para trocar uma frase, mude aqui: cada chave tem a versão pt e a versão en.
+// ---------------------------------------------------------------------
+const IDIOMAS = ['pt', 'en'];
+
+const TEXTOS = {
+  pt: {
+    // Times
+    azul: 'AZUL', laranja: 'LARANJA', timeAzul: 'Time Azul', timeLaranja: 'Time Laranja', umTime: 'um time',
+    time0: 'TIME 0', time1: 'TIME 1', gols: 'GOLS',
+    // Títulos dos botões
+    tPlacar: 'PLACAR', tTempo: 'TEMPO', tMeusStats: 'MEUS STATS', tBoost: 'BOOST', tFeed: 'FEED AO VIVO',
+    tPlacarAzul: 'PLACAR AZUL', tPlacarLaranja: 'PLACAR LARANJA', tBoostAzul: 'BOOST AZUL', tBoostLaranja: 'BOOST LARANJA',
+    tDefesas: 'DEFESAS', tHistorico: 'HIST. DEFESAS', tBola: 'BOLA', tRocketLeague: 'ROCKET LEAGUE', tProrrogacao: 'PRORROGAÇÃO',
+    // Tempo
+    emAndamento: 'EM ANDAMENTO', encerrada: 'PARTIDA ENCERRADA', replayGol: 'REPLAY DE GOL', arena: 'Arena',
+    bolaKmh: (n) => 'BOLA ' + n + ' km/h', partidaAoVivo: 'Partida ao Vivo', playlistN: (n) => 'Playlist #' + n,
+    // Meus stats
+    pontos: 'PONTOS', lblGol: 'GOL', lblAss: 'ASS', lblDef: 'DEF', lblChu: 'CHU', lblToq: 'TOQ', lblDem: 'DEM',
+    // Boost
+    semDadosBoost: 'SEM DADOS DE BOOST', boostSo1: 'o jogo só envia em', boostSo2: 'modo espectador',
+    supersonico: 'SUPERSÔNICO', usandoBoost: 'USANDO BOOST', parado: 'PARADO',
+    semJogadores: 'SEM JOGADORES', indisponivel: 'INDISPONÍVEL',
+    equipeSo1: 'O jogo só envia o boost', equipeSo2: 'de jogadores', equipeSo3: 'na mesma equipe',
+    mediaEquipe: 'MÉDIA DA EQUIPE', mediaParcial: (x, y) => 'MÉDIA · ' + x + ' DE ' + y,
+    // Feed
+    feedVazio1: 'Aguardando eventos', feedVazio2: 'da partida', feedVazio3: '(gols, toques, fim de jogo)',
+    evToque: (n) => 'Toque: ' + n, evGol: (n) => 'GOL: ' + n, evDefesa: (n) => 'Defesa: ' + n,
+    evDefesaEpica: (n) => 'Defesa épica: ' + n, evFim: (q) => 'Fim: ' + q, fimDeJogo: 'Fim de jogo',
+    // Avisos grandes
+    toastGol: 'GOL!', toastFim: 'FIM DE PARTIDA', toastVel: (v) => ' a ' + v + ' km/h', toastVitoria: (t) => 'Vitória do ' + t,
+    toastDefesa: 'DEFESA!', toastDefesaEpica: 'DEFESA ÉPICA!',
+    // Defesas
+    ultimaDefesa: 'ÚLTIMA DEFESA', nenhumaAinda: 'nenhuma ainda', semDefesas1: 'Nenhuma defesa', semDefesas2: 'registrada ainda',
+    // Bola
+    kmh: 'KM/H', maxBola: (n) => 'MÁX ' + n,
+    // Telas de espera / erro
+    desconectado: 'DESCONECTADO', abraJogo: 'Abra o Rocket League', conectado: 'CONECTADO', aguardando: 'AGUARDANDO PARTIDA',
+    statsDesconexao: (a, f, c) => 'aberturas ' + a + ' | fechou ' + f + (c !== '' ? ' (cód. ' + c + ')' : ''),
+    quadrosRecebidos: (n) => 'quadros recebidos: ' + n,
+    quadrosPacotes: (q, p) => 'quadros ' + q + ' | pacotes ' + p,
+    abriuFechou: (a, f, r) => 'abriu ' + a + 'x | fechou ' + f + 'x | reinic. ' + r,
+    tipoTam: (tp, tam) => 'tipo: ' + (tp || '(nada)') + ' | tam: ' + tam,
+    semMensagens: 'sem mensagens ainda', parseErro: (e) => 'parse: ' + e, erroPrefixo: (e) => 'erro: ' + e,
+    erroTitulo: 'ERRO', desconhecido: 'desconhecido',
+    semJogador: 'SEM JOGADOR', semJog1: 'Digite seu nome na', semJog2: 'config do botão no', semJog3: 'Ulanzi Studio',
+    jogador: 'Jogador',
+  },
+  en: {
+    azul: 'BLUE', laranja: 'ORANGE', timeAzul: 'Blue Team', timeLaranja: 'Orange Team', umTime: 'a team',
+    time0: 'TEAM 0', time1: 'TEAM 1', gols: 'GOALS',
+    tPlacar: 'SCORE', tTempo: 'TIME', tMeusStats: 'MY STATS', tBoost: 'BOOST', tFeed: 'LIVE FEED',
+    tPlacarAzul: 'BLUE SCORE', tPlacarLaranja: 'ORANGE SCORE', tBoostAzul: 'BLUE BOOST', tBoostLaranja: 'ORANGE BOOST',
+    tDefesas: 'SAVES', tHistorico: 'SAVE HISTORY', tBola: 'BALL', tRocketLeague: 'ROCKET LEAGUE', tProrrogacao: 'OVERTIME',
+    emAndamento: 'IN PROGRESS', encerrada: 'MATCH ENDED', replayGol: 'GOAL REPLAY', arena: 'Arena',
+    bolaKmh: (n) => 'BALL ' + n + ' km/h', partidaAoVivo: 'Live Match', playlistN: (n) => 'Playlist #' + n,
+    pontos: 'POINTS', lblGol: 'GOAL', lblAss: 'AST', lblDef: 'SAV', lblChu: 'SHT', lblToq: 'TCH', lblDem: 'DEM',
+    semDadosBoost: 'NO BOOST DATA', boostSo1: 'the game only sends it in', boostSo2: 'spectator mode',
+    supersonico: 'SUPERSONIC', usandoBoost: 'BOOSTING', parado: 'IDLE',
+    semJogadores: 'NO PLAYERS', indisponivel: 'UNAVAILABLE',
+    equipeSo1: 'The game only sends boost', equipeSo2: 'of players', equipeSo3: 'on the same team',
+    mediaEquipe: 'TEAM AVERAGE', mediaParcial: (x, y) => 'AVG · ' + x + ' OF ' + y,
+    feedVazio1: 'Waiting for events', feedVazio2: 'from the match', feedVazio3: '(goals, touches, match end)',
+    evToque: (n) => 'Touch: ' + n, evGol: (n) => 'GOAL: ' + n, evDefesa: (n) => 'Save: ' + n,
+    evDefesaEpica: (n) => 'Epic save: ' + n, evFim: (q) => 'End: ' + q, fimDeJogo: 'Game over',
+    toastGol: 'GOAL!', toastFim: 'MATCH OVER', toastVel: (v) => ' at ' + v + ' km/h', toastVitoria: (t) => t + ' wins',
+    toastDefesa: 'SAVE!', toastDefesaEpica: 'EPIC SAVE!',
+    ultimaDefesa: 'LAST SAVE', nenhumaAinda: 'none yet', semDefesas1: 'No saves', semDefesas2: 'recorded yet',
+    kmh: 'KM/H', maxBola: (n) => 'MAX ' + n,
+    desconectado: 'DISCONNECTED', abraJogo: 'Open Rocket League', conectado: 'CONNECTED', aguardando: 'WAITING FOR MATCH',
+    statsDesconexao: (a, f, c) => 'opened ' + a + ' | closed ' + f + (c !== '' ? ' (code ' + c + ')' : ''),
+    quadrosRecebidos: (n) => 'frames received: ' + n,
+    quadrosPacotes: (q, p) => 'frames ' + q + ' | packets ' + p,
+    abriuFechou: (a, f, r) => 'opened ' + a + 'x | closed ' + f + 'x | restarts ' + r,
+    tipoTam: (tp, tam) => 'type: ' + (tp === 'texto' ? 'text' : tp || '(none)') + ' | size: ' + tam,
+    semMensagens: 'no messages yet', parseErro: (e) => 'parse: ' + e, erroPrefixo: (e) => 'error: ' + e,
+    erroTitulo: 'ERROR', desconhecido: 'unknown',
+    semJogador: 'NO PLAYER', semJog1: 'Type your name in', semJog2: 'the button settings in', semJog3: 'Ulanzi Studio',
+    jogador: 'Player',
+  },
+};
+
+// tr('chave', ...) devolve o texto no idioma escolhido (se faltar, usa o português)
+function tr(chave, a, b, c) {
+  const dic = TEXTOS[dados.idioma] || TEXTOS.pt;
+  const valor = chave in dic ? dic[chave] : TEXTOS.pt[chave];
+  return typeof valor === 'function' ? valor(a, b, c) : valor;
+}
+
 // ---------------------------------------------------------------------
 // DADOS DO JOGO (a "memória" do plugin)
 // Toda vez que o jogo manda uma mensagem, atualizamos este objeto.
@@ -111,6 +224,17 @@ const dados = {
   defesaToast: null,   // aviso grande de defesa por 4,5 segundos
 
   nomeConfigurado: '', // seu nome, vindo da configuração do botão no Ulanzi Studio
+
+  // --- Idioma dos botões (escolhido na configuração, no Ulanzi Studio) ---
+  idioma: 'pt',        // 'pt' ou 'en'
+  idiomaEm: 0,         // quando o idioma foi escolhido (o mais recente vale)
+
+  // --- Defesas: histórico (mais nova primeiro) ---
+  historicoDefesas: [],
+
+  // --- Bola em tempo real ---
+  bolaMax: 0,          // maior velocidade da bola na partida (km/h)
+  bolaTime: null,      // time que tocou por último na bola (0 azul, 1 laranja)
 };
 
 function logar(texto) {
@@ -319,7 +443,11 @@ function processarMensagem(msg) {
       dados.temVencedor = !!jogo.bHasWinner;
       dados.playlistId = jogo.PlaylistId;
       dados.arena = jogo.Arena || '';
-      if (jogo.Ball && jogo.Ball.Speed !== undefined) dados.bolaKmh = jogo.Ball.Speed * UU_PARA_KMH;
+      if (jogo.Ball && jogo.Ball.Speed !== undefined) {
+        dados.bolaKmh = jogo.Ball.Speed * UU_PARA_KMH;
+        if (dados.bolaKmh > dados.bolaMax) dados.bolaMax = dados.bolaKmh;
+      }
+      if (jogo.Ball && (jogo.Ball.TeamNum === 0 || jogo.Ball.TeamNum === 1)) dados.bolaTime = jogo.Ball.TeamNum;
       dados.alvo = jogo.Target && jogo.Target.Name ? jogo.Target : null;
       detectarDefesas();
       break;
@@ -334,31 +462,32 @@ function processarMensagem(msg) {
     case 'MatchInitialized':
       dados.eventos = [];
       dados.temVencedor = false;
-      dados.savesPorJogador = {};
-      dados.ultimaDefesa = null;
-      dados.defesaToast = null;
+      dados.bolaMax = 0;
+      resetarDefesas();
       break;
 
     case 'BallHit': {
       const quem = d.Players && d.Players[0] ? d.Players[0] : null;
       const vel = d.Ball && d.Ball.PostHitSpeed ? d.Ball.PostHitSpeed * UU_PARA_KMH : null;
-      if (vel !== null) dados.bolaKmh = vel;
+      if (vel !== null) {
+        dados.bolaKmh = vel;
+        if (vel > dados.bolaMax) dados.bolaMax = vel;
+      }
       if (quem) {
         // Toques são muito frequentes: o novo substitui o toque anterior no topo do feed
-        adicionarEvento('Toque: ' + quem.Name, corDoTime(quem.TeamNum), 'toque');
+        adicionarEvento('Toque: ' + quem.Name, corDoTime(quem.TeamNum), 'toque', { nome: quem.Name });
       }
       break;
     }
 
     case 'GoalScored': {
       const autor = d.Scorer || {};
-      const nome = autor.Name || 'Jogador';
-      const time = nomeDoTime(autor.TeamNum);
+      const nome = autor.Name || tr('jogador');
       const uu = d.GoalSpeed || d.BallSpeed || (d.Ball && d.Ball.Speed);
-      const velTxt = uu ? ' a ' + Math.round(uu * UU_PARA_KMH) + ' km/h' : '';
-      adicionarEvento('GOL: ' + nome, corDoTime(autor.TeamNum), 'gol');
+      const velKmh = uu ? Math.round(uu * UU_PARA_KMH) : null;
+      adicionarEvento('GOL: ' + nome, corDoTime(autor.TeamNum), 'gol', { nome });
       if (!dados.replay) {
-        mostrarToast('GOL!', nome, time + velTxt, autor.TeamNum);
+        mostrarToast('gol', nome, autor.TeamNum, velKmh);
       }
       break;
     }
@@ -369,7 +498,7 @@ function processarMensagem(msg) {
       const rotulo = String(d.EventName || '') + ' ' + String(d.Type || '');
       if (/save|defesa/i.test(rotulo)) {
         // Defesa (ou defesa épica): vai para o botão "Defesas" e para o feed
-        registrarDefesa(alvo.Name || 'Jogador', alvo.TeamNum, /epic|épic/i.test(rotulo));
+        registrarDefesa(alvo.Name || tr('jogador'), alvo.TeamNum, /epic|épic/i.test(rotulo), 'evento');
         break;
       }
       adicionarEvento((d.Type || d.EventName || 'Evento') + ': ' + (alvo.Name || ''), corDoTime(alvo.TeamNum), 'stat');
@@ -380,8 +509,8 @@ function processarMensagem(msg) {
       const venceu = d.WinnerTeamNum !== undefined ? d.WinnerTeamNum : d.Winner;
       const quem = venceu === 0 ? 'Time Azul' : venceu === 1 ? 'Time Laranja' : 'Fim de jogo';
       dados.temVencedor = true;
-      adicionarEvento('Fim: ' + quem, corDoTime(venceu), 'fim');
-      mostrarToast('FIM DE PARTIDA', venceu === 0 || venceu === 1 ? 'Vitória do ' + quem : quem, '', venceu);
+      adicionarEvento('Fim: ' + quem, corDoTime(venceu), 'fim', { time: venceu });
+      mostrarToast('fim', '', venceu, null);
       break;
     }
 
@@ -392,16 +521,18 @@ function processarMensagem(msg) {
       dados.segundos = null;
       dados.alvo = null;
       dados.temVencedor = false;
-      dados.savesPorJogador = {};
-      dados.ultimaDefesa = null;
-      dados.defesaToast = null;
+      dados.bolaKmh = null;
+      dados.bolaMax = 0;
+      resetarDefesas();
       break;
   }
 }
 
-function adicionarEvento(texto, cor, tipo) {
+// O feed guarda os dados do evento (não só o texto) para poder escrever
+// na língua escolhida, mesmo se você trocar o idioma no meio da partida.
+function adicionarEvento(texto, cor, tipo, extra) {
   const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  const novo = { texto, cor, tipo, hora };
+  const novo = { texto, cor, tipo, hora, extra };
   if (tipo === 'toque' && dados.eventos[0] && dados.eventos[0].tipo === 'toque') {
     dados.eventos[0] = novo; // substitui o toque anterior
   } else {
@@ -410,10 +541,40 @@ function adicionarEvento(texto, cor, tipo) {
   dados.eventos = dados.eventos.slice(0, 5); // guarda só os 5 mais novos
 }
 
+function nomeDoVencedor(venceu) {
+  if (venceu === 0) return tr('timeAzul');
+  if (venceu === 1) return tr('timeLaranja');
+  return tr('fimDeJogo');
+}
+
+function textoDoEvento(e) {
+  const x = e.extra;
+  if (!x) return e.texto; // eventos do próprio jogo (Statfeed) já vêm escritos
+  switch (e.tipo) {
+    case 'toque': return tr('evToque', x.nome);
+    case 'gol': return tr('evGol', x.nome);
+    case 'defesa': return tr(x.epica ? 'evDefesaEpica' : 'evDefesa', x.nome);
+    case 'fim': return tr('evFim', nomeDoVencedor(x.time));
+    default: return e.texto;
+  }
+}
+
 // Aviso grande que aparece por 4,5 segundos (como o banner do dashboard)
-function mostrarToast(titulo, sub, sub2, numeroDoTime) {
-  dados.toast = { titulo, sub, sub2, time: numeroDoTime, ate: Date.now() + 4500 };
+// tipo: 'gol' ou 'fim'. O texto é montado na hora de desenhar (montarToast).
+function mostrarToast(tipo, nome, numeroDoTime, velKmh) {
+  dados.toast = { tipo, nome, time: numeroDoTime, vel: velKmh, ate: Date.now() + 4500 };
   setTimeout(pedirRedesenho, 4700); // redesenha quando o aviso expirar
+}
+
+function montarToast(t) {
+  if (t.tipo === 'gol') {
+    return { titulo: tr('toastGol'), sub: t.nome, sub2: nomeDoTime(t.time) + (t.vel ? tr('toastVel', t.vel) : ''), time: t.time };
+  }
+  if (t.tipo === 'fim') {
+    const temVencedor = t.time === 0 || t.time === 1;
+    return { titulo: tr('toastFim'), sub: temVencedor ? tr('toastVitoria', nomeDoVencedor(t.time)) : nomeDoVencedor(t.time), sub2: '', time: t.time };
+  }
+  return t; // já está pronto (usado pelo aviso de defesa)
 }
 
 function toastAtivo() {
@@ -427,9 +588,9 @@ function corDoTime(numeroDoTime) {
 }
 
 function nomeDoTime(numeroDoTime) {
-  if (numeroDoTime === 0) return 'Time Azul';
-  if (numeroDoTime === 1) return 'Time Laranja';
-  return 'um time';
+  if (numeroDoTime === 0) return tr('timeAzul');
+  if (numeroDoTime === 1) return tr('timeLaranja');
+  return tr('umTime');
 }
 
 // ---------------------------------------------------------------------
@@ -439,23 +600,32 @@ function nomeDoTime(numeroDoTime) {
 //   b) o contador "Saves" de cada jogador, que sobe quando ele defende
 // Se as duas chegarem para a mesma defesa, contamos uma vez só.
 // ---------------------------------------------------------------------
-function registrarDefesa(nome, numeroDoTime, epica) {
+// origem: 'contador' (o "Saves" do jogador subiu) ou 'evento' (StatfeedEvent do jogo).
+// Cada defesa real é avisada pelas duas fontes; juntamos o par (para não contar duas vezes),
+// mas duas defesas seguidas do mesmo jogador continuam sendo duas.
+function registrarDefesa(nome, numeroDoTime, epica, origem) {
   const agora = Date.now();
-  const anterior = dados.ultimaDefesa;
 
-  // Mesma defesa avisada pelas duas fontes: só atualiza (por ex. marca como épica)
-  if (anterior && anterior.nome === nome && agora - anterior.quando < 2500) {
-    if (epica && !anterior.epica) {
-      anterior.epica = true;
-      if (dados.defesaToast) dados.defesaToast.epica = true;
+  // Já existe uma defesa recente desse jogador, avisada só pela OUTRA fonte? Então é a mesma defesa.
+  const pendentes = dados.historicoDefesas.filter((e) => e.nome === nome && agora - e.quando < 2500 && !e.origens[origem]);
+  if (pendentes.length > 0) {
+    const entrada = pendentes[pendentes.length - 1]; // a mais antiga ainda sem par
+    entrada.origens[origem] = true;
+    if (epica && !entrada.epica) {
+      entrada.epica = true; // o evento sabe se foi defesa épica
+      if (dados.defesaToast && dados.defesaToast.entrada === entrada) dados.defesaToast.epica = true;
     }
     return;
   }
 
-  dados.ultimaDefesa = { nome, time: numeroDoTime, epica: !!epica, quando: agora };
-  adicionarEvento((epica ? 'Defesa épica: ' : 'Defesa: ') + nome, corDoTime(numeroDoTime), 'defesa');
+  // Defesa nova. Guardamos o relógio da partida naquele momento para o histórico.
+  const entrada = { nome, time: numeroDoTime, epica: !!epica, relogio: formatarTempo(dados.segundos), quando: agora, origens: { [origem]: true } };
+  dados.ultimaDefesa = entrada;
+  dados.historicoDefesas.unshift(entrada);
+  dados.historicoDefesas = dados.historicoDefesas.slice(0, 50);
+  adicionarEvento((epica ? 'Defesa épica: ' : 'Defesa: ') + nome, corDoTime(numeroDoTime), 'defesa', { nome, epica: !!epica });
   if (!dados.replay) {
-    dados.defesaToast = { nome, time: numeroDoTime, epica: !!epica, ate: agora + 4500 };
+    dados.defesaToast = { nome, time: numeroDoTime, epica: !!epica, ate: agora + 4500, entrada };
     setTimeout(pedirRedesenho, 4700); // redesenha quando o aviso expirar
   }
 }
@@ -469,10 +639,25 @@ function detectarDefesas() {
     const saves = Number(p.Saves) || 0;
     atual[p.Name] = saves;
     if (jaTinhaBase && anterior[p.Name] !== undefined && saves > anterior[p.Name]) {
-      registrarDefesa(p.Name, p.TeamNum, false);
+      registrarDefesa(p.Name, p.TeamNum, false, 'contador');
     }
   }
   dados.savesPorJogador = atual;
+}
+
+// Zera tudo das defesas (nova partida ou saída da partida)
+function resetarDefesas() {
+  dados.savesPorJogador = {};
+  dados.ultimaDefesa = null;
+  dados.defesaToast = null;
+  dados.historicoDefesas = [];
+  for (const contexto in ACTIONS) ACTIONS[contexto].pagina = 0; // botões Defesas voltam ao resumo
+}
+
+const DEFESAS_POR_PAGINA = 5;
+const TEMPO_HISTORICO_MS = 10000; // o histórico volta ao resumo depois de 10s sem toque
+function totalPaginasDefesas() {
+  return Math.max(1, Math.ceil(dados.historicoDefesas.length / DEFESAS_POR_PAGINA));
 }
 
 function defesaToastAtivo() {
@@ -492,9 +677,14 @@ function placarDoTime(numeroDoTime) {
   return t ? Number(t.Score) || 0 : 0;
 }
 
+// Nome do time. Os nomes padrão do jogo (Azul/Blue, Laranja/Orange) saem no idioma escolhido;
+// um nome personalizado (por exemplo de torneio) é mantido como o jogo mandou.
 function nomeDoTimeNaPartida(numeroDoTime) {
   const t = dados.times.find((x) => x.TeamNum === numeroDoTime) || dados.times[numeroDoTime];
-  return String((t && t.Name) || (numeroDoTime === 0 ? 'AZUL' : 'LARANJA')).toUpperCase();
+  const bruto = String((t && t.Name) || '');
+  const padrao = numeroDoTime === 0 ? /^(azul|blue)$/i : /^(laranja|orange)$/i;
+  if (!bruto || padrao.test(bruto)) return tr(numeroDoTime === 0 ? 'azul' : 'laranja');
+  return bruto.toUpperCase();
 }
 
 // Descobre quem é "você" na lista de jogadores:
@@ -593,13 +783,15 @@ function formatarTempo(segundos) {
 }
 
 function nomeDaPlaylist() {
-  return PLAYLISTS[dados.playlistId] || (dados.playlistId ? 'Playlist #' + dados.playlistId : 'Partida ao Vivo');
+  const lista = dados.idioma === 'en' ? PLAYLISTS_EN : PLAYLISTS;
+  return lista[dados.playlistId] || (dados.playlistId ? tr('playlistN', dados.playlistId) : tr('partidaAoVivo'));
 }
 
 function nomeDaArena() {
   const bruto = String(dados.arena || '').toLowerCase();
-  if (ARENAS[bruto]) return ARENAS[bruto];
-  return dados.arena ? String(dados.arena).replace(/_p$/i, '').replace(/_/g, ' ') : 'Arena';
+  const lista = dados.idioma === 'en' ? ARENAS_EN : ARENAS;
+  if (lista[bruto]) return lista[bruto];
+  return dados.arena ? String(dados.arena).replace(/_p$/i, '').replace(/_/g, ' ') : tr('arena');
 }
 
 // Fundo escuro com os dois brilhos (azul à esquerda, laranja à direita)
@@ -663,25 +855,25 @@ function desenharEspera(ctx, titulo) {
   const mini = { tamanho: 9, cor: COR.cinzaClaro, peso: 500, largura: 132 };
 
   if (!dados.conectado) {
-    texto(ctx, 'DESCONECTADO', 72, 44, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 17, cor: COR.rosa, espaco: 1, brilho: 'rgba(244,63,94,0.5)' });
-    texto(ctx, 'Abra o Rocket League', 72, 68, { tamanho: 12, cor: COR.cinzaClaro });
+    texto(ctx, tr('desconectado'), 72, 44, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 17, cor: COR.rosa, espaco: 1, brilho: 'rgba(244,63,94,0.5)' });
+    texto(ctx, tr('abraJogo'), 72, 68, { tamanho: 12, cor: COR.cinzaClaro });
     texto(ctx, dados.urlAtual, 72, 88, { tamanho: 10, cor: COR.cinzaEscuro, peso: 500 });
-    texto(ctx, 'aberturas ' + dados.aberturas + ' | fechou ' + dados.fechamentos + (dados.ultimoCodigo !== '' ? ' (cód. ' + dados.ultimoCodigo + ')' : ''), 72, 108, mini);
-    texto(ctx, 'quadros recebidos: ' + dados.quadros, 72, 121, mini);
-    if (dados.erro) texto(ctx, 'erro: ' + dados.erro, 72, 134, { tamanho: 8, cor: COR.rosa, peso: 500, largura: 132 });
+    texto(ctx, tr('statsDesconexao', dados.aberturas, dados.fechamentos, dados.ultimoCodigo), 72, 108, mini);
+    texto(ctx, tr('quadrosRecebidos', dados.quadros), 72, 121, mini);
+    if (dados.erro) texto(ctx, tr('erroPrefixo', dados.erro), 72, 134, { tamanho: 8, cor: COR.rosa, peso: 500, largura: 132 });
   } else {
-    texto(ctx, 'CONECTADO', 72, 31, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 14, cor: COR.verde, espaco: 1, brilho: 'rgba(52,211,153,0.5)' });
-    texto(ctx, 'AGUARDANDO PARTIDA', 72, 47, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 13, cor: COR.ambar, espaco: 0.5, largura: 132 });
-    texto(ctx, 'quadros ' + dados.quadros + ' | pacotes ' + dados.pacotes, 72, 63, mini);
-    texto(ctx, 'abriu ' + dados.aberturas + 'x | fechou ' + dados.fechamentos + 'x | reinic. ' + dados.reinicios, 72, 75, mini);
-    texto(ctx, 'tipo: ' + (dados.tipoDado || '(nada)') + ' | tam: ' + dados.ultimoTam, 72, 87, mini);
+    texto(ctx, tr('conectado'), 72, 31, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 14, cor: COR.verde, espaco: 1, brilho: 'rgba(52,211,153,0.5)' });
+    texto(ctx, tr('aguardando'), 72, 47, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 13, cor: COR.ambar, espaco: 0.5, largura: 132 });
+    texto(ctx, tr('quadrosPacotes', dados.quadros, dados.pacotes), 72, 63, mini);
+    texto(ctx, tr('abriuFechou', dados.aberturas, dados.fechamentos, dados.reinicios), 72, 75, mini);
+    texto(ctx, tr('tipoTam', dados.tipoDado, dados.ultimoTam), 72, 87, mini);
     // Começo da última mensagem, em 3 linhas
-    const bruto = dados.ultimoBruto || 'sem mensagens ainda';
+    const bruto = dados.ultimoBruto || tr('semMensagens');
     for (let i = 0; i < 3; i++) {
       const linha = bruto.slice(i * 26, (i + 1) * 26);
       if (linha) texto(ctx, linha, 6, 100 + i * 10, { tamanho: 8, cor: COR.cinza, peso: 500, alinhar: 'left', largura: 134 });
     }
-    const problema = dados.erroParse ? 'parse: ' + dados.erroParse : dados.erro ? 'erro: ' + dados.erro : '';
+    const problema = dados.erroParse ? tr('parseErro', dados.erroParse) : dados.erro ? tr('erroPrefixo', dados.erro) : '';
     for (let i = 0; i < 2; i++) {
       const linha = problema.slice(i * 34, (i + 1) * 34);
       if (linha) texto(ctx, linha, 6, 130 + i * 9, { tamanho: 8, cor: COR.rosa, peso: 500, alinhar: 'left', largura: 134 });
@@ -693,8 +885,8 @@ function desenharEspera(ctx, titulo) {
 function desenharErro(ctx, titulo) {
   fundoBase(ctx);
   cabecalho(ctx, titulo);
-  texto(ctx, 'ERRO', 72, 44, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 20, cor: COR.rosa, espaco: 1 });
-  const msg = String(dados.erro || 'desconhecido');
+  texto(ctx, tr('erroTitulo'), 72, 44, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 20, cor: COR.rosa, espaco: 1 });
+  const msg = String(dados.erro || tr('desconhecido'));
   for (let i = 0; i < 4; i++) {
     const linha = msg.slice(i * 22, (i + 1) * 22);
     if (linha) texto(ctx, linha, 72, 72 + i * 14, { tamanho: 10, cor: COR.cinzaClaro, peso: 500, largura: 128 });
@@ -705,14 +897,15 @@ function desenharErro(ctx, titulo) {
 function desenharSemJogador(ctx, titulo) {
   fundoBase(ctx);
   cabecalho(ctx, titulo);
-  texto(ctx, 'SEM JOGADOR', 72, 52, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 17, cor: COR.ambar, espaco: 1 });
-  texto(ctx, 'Digite seu nome na', 72, 82, { tamanho: 11, cor: COR.cinzaClaro });
-  texto(ctx, 'config do botão no', 72, 98, { tamanho: 11, cor: COR.cinzaClaro });
-  texto(ctx, 'Ulanzi Studio', 72, 114, { tamanho: 11, cor: COR.cinzaClaro });
+  texto(ctx, tr('semJogador'), 72, 52, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 17, cor: COR.ambar, espaco: 1 });
+  texto(ctx, tr('semJog1'), 72, 82, { tamanho: 11, cor: COR.cinzaClaro });
+  texto(ctx, tr('semJog2'), 72, 98, { tamanho: 11, cor: COR.cinzaClaro });
+  texto(ctx, tr('semJog3'), 72, 114, { tamanho: 11, cor: COR.cinzaClaro });
 }
 
 // ----- Aviso grande de GOL / FIM DE PARTIDA -----
 function desenharToast(ctx, t) {
+  t = montarToast(t); // escreve os textos no idioma escolhido
   const azul = t.time === 0;
   const cor = azul ? COR.azul : COR.laranja;
   ctx.fillStyle = azul ? '#082f49' : '#431407';
@@ -736,13 +929,13 @@ function desenharPlacarTime(ctx, n) {
   const brilho = azul ? 'rgba(56,189,248,0.7)' : 'rgba(251,146,60,0.7)';
 
   fundoBase(ctx);
-  cabecalho(ctx, azul ? 'PLACAR AZUL' : 'PLACAR LARANJA', { cor });
+  cabecalho(ctx, tr(azul ? 'tPlacarAzul' : 'tPlacarLaranja'), { cor });
   painel(ctx, 8, 28, 128, 92, {
     raio: 16,
     brilho: azul ? 'rgba(14,165,233,0.35)' : 'rgba(249,115,22,0.35)',
     borda: azul ? 'rgba(56,189,248,0.50)' : 'rgba(251,146,60,0.50)',
   });
-  texto(ctx, 'GOLS', 72, 42, { fonte: FONTE_DISPLAY, tamanho: 9, cor, espaco: 2, peso: 700 });
+  texto(ctx, tr('gols'), 72, 42, { fonte: FONTE_DISPLAY, tamanho: 9, cor, espaco: 2, peso: 700 });
   texto(ctx, placarDoTime(n), 72, 78, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 64, cor, brilho, largura: 112 });
   texto(ctx, nomeDoTimeNaPartida(n), 72, 108, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 13, largura: 112 });
   texto(ctx, nomeDaPlaylist(), 72, 132, { tamanho: 10, cor: COR.cinza, peso: 500, largura: 128 });
@@ -756,16 +949,16 @@ function desenharBoostTime(ctx, n) {
   const cor = azul ? COR.azul : COR.laranja;
 
   fundoBase(ctx);
-  cabecalho(ctx, azul ? 'BOOST AZUL' : 'BOOST LARANJA', { cor });
+  cabecalho(ctx, tr(azul ? 'tBoostAzul' : 'tBoostLaranja'), { cor });
 
   const equipe = dados.jogadores.filter((p) => p.TeamNum === n).slice(0, 4);
   const comBoost = equipe.filter((p) => typeof p.Boost === 'number');
 
   if (comBoost.length === 0) {
-    texto(ctx, equipe.length === 0 ? 'SEM JOGADORES' : 'INDISPONÍVEL', 72, 52, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 16, cor: COR.ambar, espaco: 1 });
-    texto(ctx, 'O jogo só envia o boost', 72, 82, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
-    texto(ctx, 'de jogadores', 72, 96, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
-    texto(ctx, 'na mesma equipe', 72, 110, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
+    texto(ctx, tr(equipe.length === 0 ? 'semJogadores' : 'indisponivel'), 72, 52, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 16, cor: COR.ambar, espaco: 1 });
+    texto(ctx, tr('equipeSo1'), 72, 82, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
+    texto(ctx, tr('equipeSo2'), 72, 96, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
+    texto(ctx, tr('equipeSo3'), 72, 110, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
     return;
   }
 
@@ -777,7 +970,7 @@ function desenharBoostTime(ctx, n) {
     fonte: FONTE_DISPLAY, peso: 700, tamanho: 34, cor: corMedia, largura: 100,
     brilho: media > 30 ? 'rgba(251,191,36,0.55)' : 'rgba(244,63,94,0.55)',
   });
-  texto(ctx, completo ? 'MÉDIA DA EQUIPE' : 'MÉDIA · ' + comBoost.length + ' DE ' + equipe.length, 72, 66, {
+  texto(ctx, completo ? tr('mediaEquipe') : tr('mediaParcial', comBoost.length, equipe.length), 72, 66, {
     fonte: FONTE_DISPLAY, peso: 600, tamanho: 9, cor: completo ? COR.cinza : COR.ambar, espaco: 1,
   });
 
@@ -803,36 +996,70 @@ function desenharBoostTime(ctx, n) {
 }
 
 // ----- Defesas: contagem de cada time + aviso grande quando alguém defende -----
-function desenharDefesas(ctx) {
+// Ao apertar o botão, ele mostra o histórico (veja desenharHistoricoDefesas).
+function desenharDefesas(ctx, botao) {
   const aviso = defesaToastAtivo();
   if (aviso) {
     return desenharToast(ctx, {
-      titulo: aviso.epica ? 'DEFESA ÉPICA!' : 'DEFESA!',
+      titulo: tr(aviso.epica ? 'toastDefesaEpica' : 'toastDefesa'),
       sub: aviso.nome,
       sub2: nomeDoTime(aviso.time),
       time: aviso.time,
     });
   }
 
+  // Botão apertado: mostra a página do histórico em que ele está (0 = resumo)
+  const pagina = botao && botao.pagina > 0 ? Math.min(botao.pagina, totalPaginasDefesas()) : 0;
+  if (pagina > 0) return desenharHistoricoDefesas(ctx, pagina);
+
   fundoBase(ctx);
-  cabecalho(ctx, 'DEFESAS');
+  cabecalho(ctx, tr('tDefesas'));
 
   painel(ctx, 7, 28, 62, 66, { brilho: 'rgba(14,165,233,0.35)', borda: 'rgba(56,189,248,0.50)' });
-  texto(ctx, 'AZUL', 38, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.azul, espaco: 1.5, peso: 700 });
+  texto(ctx, tr('azul'), 38, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.azul, espaco: 1.5, peso: 700 });
   texto(ctx, defesasDoTime(0), 38, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 36, cor: COR.azul, brilho: 'rgba(56,189,248,0.7)', largura: 54 });
 
   painel(ctx, 75, 28, 62, 66, { brilho: 'rgba(249,115,22,0.35)', borda: 'rgba(251,146,60,0.50)' });
-  texto(ctx, 'LARANJA', 106, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.laranja, espaco: 1.5, peso: 700 });
+  texto(ctx, tr('laranja'), 106, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.laranja, espaco: 1.5, peso: 700 });
   texto(ctx, defesasDoTime(1), 106, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 36, cor: COR.laranja, brilho: 'rgba(251,146,60,0.7)', largura: 54 });
 
-  texto(ctx, 'ÚLTIMA DEFESA', 72, 109, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.cinza, espaco: 1.5, peso: 600 });
+  texto(ctx, tr('ultimaDefesa'), 72, 109, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.cinza, espaco: 1.5, peso: 600 });
   const ultima = dados.ultimaDefesa;
   if (ultima) {
     texto(ctx, (ultima.epica ? '★ ' : '') + cortar(ultima.nome, 16), 72, 126, { tamanho: 13, cor: corDoTime(ultima.time), peso: 600, largura: 128 });
   } else {
-    texto(ctx, 'nenhuma ainda', 72, 126, { tamanho: 11, cor: COR.cinzaEscuro, peso: 500 });
+    texto(ctx, tr('nenhumaAinda'), 72, 126, { tamanho: 11, cor: COR.cinzaEscuro, peso: 500 });
   }
 }
+
+// ----- Histórico de defesas (aparece ao apertar o botão) -----
+// Cada linha: cor do time + nome de quem defendeu + relógio da partida naquele momento.
+// Apertar de novo vai para a próxima página; depois da última, volta ao resumo.
+function desenharHistoricoDefesas(ctx, pagina) {
+  fundoBase(ctx);
+  cabecalho(ctx, tr('tHistorico'), { cor: COR.ambar });
+
+  const lista = dados.historicoDefesas.slice((pagina - 1) * DEFESAS_POR_PAGINA, pagina * DEFESAS_POR_PAGINA);
+  if (lista.length === 0) {
+    texto(ctx, tr('semDefesas1'), 72, 62, { tamanho: 13, cor: COR.cinzaClaro, peso: 600 });
+    texto(ctx, tr('semDefesas2'), 72, 82, { tamanho: 13, cor: COR.cinzaClaro, peso: 600 });
+  }
+
+  lista.forEach((e, i) => {
+    const y = 36 + i * 19;
+    painel(ctx, 6, y - 9, 132, 17, { raio: 6, fundo: 'rgba(2, 6, 23, 0.55)', borda: null });
+    ctx.fillStyle = corDoTime(e.time);
+    caminhoArredondado(ctx, 8, y - 6, 3, 12, 1.5);
+    ctx.fill();
+    texto(ctx, (e.epica ? '★ ' : '') + cortar(e.nome, 14), 16, y, { tamanho: 11, cor: COR.branco, alinhar: 'left', largura: 80 });
+    texto(ctx, e.relogio, 135, y, { tamanho: 9, cor: COR.cinzaEscuro, alinhar: 'right', peso: 500, largura: 32 });
+  });
+
+  texto(ctx, pagina + '/' + totalPaginasDefesas(), 72, 131, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 9, cor: COR.cinza, espaco: 1 });
+}
+
+// A barra da velocidade da bola enche até este valor (km/h)
+const ESCALA_BOLA_KMH = 140;
 
 // ----- Cada tipo de botão tem sua função de desenho -----
 const DESENHOS = {
@@ -842,22 +1069,22 @@ const DESENHOS = {
     if (toast) return desenharToast(ctx, toast);
 
     fundoBase(ctx);
-    cabecalho(ctx, 'PLACAR');
+    cabecalho(ctx, tr('tPlacar'));
 
     const azul = dados.times.find((t) => t.TeamNum === 0) || dados.times[0] || { Name: 'BLUE', Score: 0 };
     const laranja = dados.times.find((t) => t.TeamNum === 1) || dados.times[1] || { Name: 'ORANGE', Score: 0 };
 
     // Time azul (esquerda)
     painel(ctx, 7, 28, 62, 80, { brilho: 'rgba(14,165,233,0.35)', borda: 'rgba(56,189,248,0.50)' });
-    texto(ctx, 'TIME 0', 38, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.azul, espaco: 1.5, peso: 700 });
+    texto(ctx, tr('time0'), 38, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.azul, espaco: 1.5, peso: 700 });
     texto(ctx, Number(azul.Score) || 0, 38, 68, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 46, cor: COR.azul, brilho: 'rgba(56,189,248,0.7)', largura: 54 });
-    texto(ctx, String(azul.Name || 'BLUE').toUpperCase(), 38, 96, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, largura: 54 });
+    texto(ctx, nomeDoTimeNaPartida(0), 38, 96, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, largura: 54 });
 
     // Time laranja (direita)
     painel(ctx, 75, 28, 62, 80, { brilho: 'rgba(249,115,22,0.35)', borda: 'rgba(251,146,60,0.50)' });
-    texto(ctx, 'TIME 1', 106, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.laranja, espaco: 1.5, peso: 700 });
+    texto(ctx, tr('time1'), 106, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.laranja, espaco: 1.5, peso: 700 });
     texto(ctx, Number(laranja.Score) || 0, 106, 68, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 46, cor: COR.laranja, brilho: 'rgba(251,146,60,0.7)', largura: 54 });
-    texto(ctx, String(laranja.Name || 'ORANGE').toUpperCase(), 106, 96, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, largura: 54 });
+    texto(ctx, nomeDoTimeNaPartida(1), 106, 96, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, largura: 54 });
 
     texto(ctx, nomeDaPlaylist(), 72, 126, { tamanho: 10, cor: COR.cinza, peso: 500, largura: 128 });
   },
@@ -865,7 +1092,7 @@ const DESENHOS = {
   // ===== TEMPO =====
   time(ctx) {
     fundoBase(ctx);
-    cabecalho(ctx, dados.overtime ? 'PRORROGAÇÃO' : 'TEMPO', { cor: dados.overtime ? COR.ambar : COR.cinza });
+    cabecalho(ctx, tr(dados.overtime ? 'tProrrogacao' : 'tTempo'), { cor: dados.overtime ? COR.ambar : COR.cinza });
 
     painel(ctx, 10, 28, 124, 58, { fundo: 'rgba(2, 6, 23, 0.92)', borda: '#1e293b', raio: 14 });
     texto(ctx, formatarTempo(dados.segundos), 72, 58, {
@@ -873,25 +1100,25 @@ const DESENHOS = {
       cor: dados.overtime ? COR.ambarClaro : COR.branco, largura: 112,
     });
 
-    let status = 'EM ANDAMENTO';
+    let status = tr('emAndamento');
     let corStatus = COR.azul;
-    if (dados.temVencedor) { status = 'PARTIDA ENCERRADA'; corStatus = COR.verde; }
-    else if (dados.replay) { status = 'REPLAY DE GOL'; corStatus = COR.ambar; }
+    if (dados.temVencedor) { status = tr('encerrada'); corStatus = COR.verde; }
+    else if (dados.replay) { status = tr('replayGol'); corStatus = COR.ambar; }
     texto(ctx, status, 72, 102, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, cor: corStatus, espaco: 1.5, largura: 128 });
 
     texto(ctx, nomeDaArena(), 72, 119, { tamanho: 10, cor: COR.cinzaClaro, peso: 500, largura: 128 });
     if (dados.bolaKmh !== null) {
-      texto(ctx, 'BOLA ' + Math.round(dados.bolaKmh) + ' km/h', 72, 133, { tamanho: 9, cor: COR.ambarClaro, peso: 600, espaco: 0.5 });
+      texto(ctx, tr('bolaKmh', Math.round(dados.bolaKmh)), 72, 133, { tamanho: 9, cor: COR.ambarClaro, peso: 600, espaco: 0.5 });
     }
   },
 
   // ===== MEUS STATS =====
   playerstats(ctx) {
     const eu = meuJogador();
-    if (!eu) return desenharSemJogador(ctx, 'MEUS STATS');
+    if (!eu) return desenharSemJogador(ctx, tr('tMeusStats'));
 
     fundoBase(ctx);
-    cabecalho(ctx, 'MEUS STATS');
+    cabecalho(ctx, tr('tMeusStats'));
 
     const cor = eu.TeamNum === 1 ? COR.laranja : COR.azul;
     const brilho = eu.TeamNum === 1 ? 'rgba(251,146,60,0.6)' : 'rgba(56,189,248,0.6)';
@@ -905,12 +1132,12 @@ const DESENHOS = {
     }
 
     texto(ctx, eu.Score || 0, 10, 62, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 36, cor, alinhar: 'left', brilho, largura: 70 });
-    texto(ctx, 'PONTOS', 134, 62, { fonte: FONTE_DISPLAY, tamanho: 10, cor: COR.cinza, alinhar: 'right', espaco: 1.5, peso: 600 });
+    texto(ctx, tr('pontos'), 134, 62, { fonte: FONTE_DISPLAY, tamanho: 10, cor: COR.cinza, alinhar: 'right', espaco: 1.5, peso: 600 });
 
     const demos = eu.Demos !== undefined ? eu.Demos : 0;
     const itens = [
-      ['GOL', eu.Goals || 0], ['ASS', eu.Assists || 0], ['DEF', eu.Saves || 0],
-      ['CHU', eu.Shots || 0], ['TOQ', eu.Touches || 0], ['DEM', demos],
+      [tr('lblGol'), eu.Goals || 0], [tr('lblAss'), eu.Assists || 0], [tr('lblDef'), eu.Saves || 0],
+      [tr('lblChu'), eu.Shots || 0], [tr('lblToq'), eu.Touches || 0], [tr('lblDem'), demos],
     ];
     itens.forEach((item, i) => {
       const x = 10 + (i % 3) * 43;
@@ -924,18 +1151,18 @@ const DESENHOS = {
   // ===== BOOST =====
   boost(ctx) {
     const eu = meuJogador();
-    if (!eu) return desenharSemJogador(ctx, 'BOOST');
+    if (!eu) return desenharSemJogador(ctx, tr('tBoost'));
 
     fundoBase(ctx);
-    cabecalho(ctx, 'BOOST');
+    cabecalho(ctx, tr('tBoost'));
     texto(ctx, cortar(eu.Name, 20), 72, 34, { tamanho: 12, cor: COR.cinzaClaro, largura: 124 });
 
     // O boost só vem quando o jogo envia o campo "Boost" para esse jogador
     if (typeof eu.Boost !== 'number') {
       texto(ctx, '--', 72, 72, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 44, cor: COR.cinzaEscuro });
-      texto(ctx, 'SEM DADOS DE BOOST', 72, 108, { fonte: FONTE_DISPLAY, tamanho: 10, cor: COR.cinza, espaco: 1 });
-      texto(ctx, 'o jogo só envia em', 72, 124, { tamanho: 9, cor: COR.cinzaEscuro, peso: 500 });
-      texto(ctx, 'modo espectador', 72, 135, { tamanho: 9, cor: COR.cinzaEscuro, peso: 500 });
+      texto(ctx, tr('semDadosBoost'), 72, 108, { fonte: FONTE_DISPLAY, tamanho: 10, cor: COR.cinza, espaco: 1 });
+      texto(ctx, tr('boostSo1'), 72, 124, { tamanho: 9, cor: COR.cinzaEscuro, peso: 500 });
+      texto(ctx, tr('boostSo2'), 72, 135, { tamanho: 9, cor: COR.cinzaEscuro, peso: 500 });
       return;
     }
 
@@ -956,22 +1183,22 @@ const DESENHOS = {
       ctx.restore();
     }
 
-    let rodape = 'PARADO';
+    let rodape = tr('parado');
     let corRodape = COR.cinzaEscuro;
-    if (eu.bSupersonic) { rodape = 'SUPERSÔNICO'; corRodape = COR.azul; }
-    else if (eu.bBoosting) { rodape = 'USANDO BOOST'; corRodape = COR.ambarClaro; }
+    if (eu.bSupersonic) { rodape = tr('supersonico'); corRodape = COR.azul; }
+    else if (eu.bBoosting) { rodape = tr('usandoBoost'); corRodape = COR.ambarClaro; }
     texto(ctx, rodape, 72, 128, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 10, cor: corRodape, espaco: 1.5 });
   },
 
   // ===== EVENTOS (feed ao vivo) =====
   events(ctx) {
     fundoBase(ctx);
-    cabecalho(ctx, 'FEED AO VIVO', { ponto: true });
+    cabecalho(ctx, tr('tFeed'), { ponto: true });
 
     if (dados.eventos.length === 0) {
-      texto(ctx, 'Aguardando eventos', 72, 62, { tamanho: 12, cor: COR.cinzaClaro });
-      texto(ctx, 'da partida', 72, 80, { tamanho: 12, cor: COR.cinzaClaro });
-      texto(ctx, '(gols, toques, fim de jogo)', 72, 104, { tamanho: 9, cor: COR.cinzaEscuro, peso: 500 });
+      texto(ctx, tr('feedVazio1'), 72, 62, { tamanho: 12, cor: COR.cinzaClaro });
+      texto(ctx, tr('feedVazio2'), 72, 80, { tamanho: 12, cor: COR.cinzaClaro });
+      texto(ctx, tr('feedVazio3'), 72, 104, { tamanho: 9, cor: COR.cinzaEscuro, peso: 500 });
       return;
     }
 
@@ -981,7 +1208,7 @@ const DESENHOS = {
       ctx.fillStyle = e.cor;
       caminhoArredondado(ctx, 8, y - 7, 3, 13, 1.5);
       ctx.fill();
-      texto(ctx, e.texto, 16, y, { tamanho: 11, cor: COR.branco, alinhar: 'left', largura: 84 });
+      texto(ctx, textoDoEvento(e), 16, y, { tamanho: 11, cor: COR.branco, alinhar: 'left', largura: 84 });
       texto(ctx, e.hora, 135, y, { tamanho: 8, cor: COR.cinzaEscuro, alinhar: 'right', peso: 500 });
     });
   },
@@ -991,7 +1218,44 @@ const DESENHOS = {
   scoreorange(ctx) { desenharPlacarTime(ctx, 1); },
   boostblue(ctx) { desenharBoostTime(ctx, 0); },
   boostorange(ctx) { desenharBoostTime(ctx, 1); },
-  saves(ctx) { desenharDefesas(ctx); },
+  saves(ctx, botao) { desenharDefesas(ctx, botao); },
+
+  // ===== VELOCIDADE DA BOLA (tempo real) =====
+  ballspeed(ctx) {
+    fundoBase(ctx);
+    cabecalho(ctx, tr('tBola'));
+
+    const v = dados.bolaKmh === null ? 0 : Math.round(dados.bolaKmh);
+    const maximo = Math.round(dados.bolaMax);
+    // A cor segue o último time que tocou na bola (sem toque ainda = branco)
+    const cor = dados.bolaTime === 0 ? COR.azul : dados.bolaTime === 1 ? COR.laranja : COR.branco;
+    const brilho = dados.bolaTime === 0 ? 'rgba(56,189,248,0.6)' : dados.bolaTime === 1 ? 'rgba(251,146,60,0.6)' : 'rgba(248,250,252,0.35)';
+
+    texto(ctx, v, 72, 58, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 58, cor, brilho, largura: 124 });
+    texto(ctx, tr('kmh'), 72, 88, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 11, cor: COR.cinza, espaco: 2 });
+
+    // Barra de velocidade (0 até ESCALA_BOLA_KMH) com um marcador no máximo da partida
+    painel(ctx, 12, 101, 120, 10, { raio: 5, fundo: '#1e293b', borda: null });
+    const largura = 120 * Math.min(1, v / ESCALA_BOLA_KMH);
+    if (largura > 0) {
+      ctx.save();
+      ctx.shadowColor = cor;
+      ctx.shadowBlur = 7;
+      caminhoArredondado(ctx, 12, 101, Math.max(largura, 6), 10, 5);
+      ctx.fillStyle = cor;
+      ctx.fill();
+      ctx.restore();
+    }
+    if (maximo > 0) {
+      ctx.fillStyle = COR.ambarClaro;
+      ctx.fillRect(12 + 120 * Math.min(1, maximo / ESCALA_BOLA_KMH) - 1, 98, 2, 16);
+    }
+
+    texto(ctx, tr('maxBola', maximo), 10, 128, { tamanho: 10, cor: COR.ambarClaro, peso: 600, alinhar: 'left', largura: 66 });
+    if (dados.bolaTime === 0 || dados.bolaTime === 1) {
+      texto(ctx, tr(dados.bolaTime === 0 ? 'azul' : 'laranja'), 134, 128, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 10, cor, alinhar: 'right', espaco: 1, largura: 60 });
+    }
+  },
 };
 
 // ---------------------------------------------------------------------
@@ -1000,17 +1264,43 @@ const DESENHOS = {
 const ACTIONS = {};
 
 // Título mostrado no topo de cada botão (na tela de espera)
-const TITULOS = {
-  score: 'PLACAR', time: 'TEMPO', playerstats: 'MEUS STATS', boost: 'BOOST', events: 'FEED AO VIVO',
-  scoreblue: 'PLACAR AZUL', scoreorange: 'PLACAR LARANJA',
-  boostblue: 'BOOST AZUL', boostorange: 'BOOST LARANJA', saves: 'DEFESAS',
+const CHAVES_TITULO = {
+  score: 'tPlacar', time: 'tTempo', playerstats: 'tMeusStats', boost: 'tBoost', events: 'tFeed',
+  scoreblue: 'tPlacarAzul', scoreorange: 'tPlacarLaranja',
+  boostblue: 'tBoostAzul', boostorange: 'tBoostLaranja', saves: 'tDefesas', ballspeed: 'tBola',
 };
+function tituloDoBotao(tipo) {
+  return tr(CHAVES_TITULO[tipo] || 'tRocketLeague');
+}
 
 class RocketLeagueButton {
   constructor(context, actionType) {
     this.context = context;
     this.actionType = actionType;
     this.ultimaImagem = ''; // para não reenviar a mesma imagem à toa
+    this.pagina = 0;        // botão Defesas: 0 = resumo, 1... = páginas do histórico
+    this.paginaAte = 0;     // até quando a página do histórico fica aberta
+  }
+
+  // Chamado quando você aperta o botão (só o botão Defesas reage).
+  // 1º toque: histórico (página 1) -> próximos toques: próximas páginas -> depois volta ao resumo.
+  // Se ninguém tocar por 10 segundos, volta sozinho ao resumo.
+  aoApertar() {
+    if (this.actionType !== 'saves') return;
+    if (this.pagina === 0) this.pagina = 1;
+    else if (this.pagina < totalPaginasDefesas()) this.pagina++;
+    else this.pagina = 0;
+
+    this.paginaAte = Date.now() + TEMPO_HISTORICO_MS;
+    if (this.pagina > 0) setTimeout(() => this.voltarAoResumo(), TEMPO_HISTORICO_MS + 100);
+    this.draw(); // responde na hora ao toque
+  }
+
+  voltarAoResumo() {
+    if (this.pagina > 0 && Date.now() >= this.paginaAte) {
+      this.pagina = 0;
+      this.draw();
+    }
   }
 
   draw() {
@@ -1020,14 +1310,14 @@ class RocketLeagueButton {
     const ctx = canvas.getContext('2d');
 
     const desenhar = DESENHOS[this.actionType];
-    const titulo = TITULOS[this.actionType] || 'ROCKET LEAGUE';
+    const titulo = tituloDoBotao(this.actionType);
     let canvasFinal = canvas;
 
     try {
       if (!desenhar || !dados.partidaAtiva) {
         desenharEspera(ctx, titulo);
       } else {
-        desenhar(ctx);
+        desenhar(ctx, this);
       }
     } catch (erro) {
       // Se o desenho falhar, mostra o erro escrito no próprio botão
@@ -1093,25 +1383,65 @@ async function carregarFontes() {
 // ---------------------------------------------------------------------
 const configsPorBotao = {};
 
-function aplicarParametros(context, param) {
+// Parâmetros completos de cada botão, como o Studio os guardou (usados para repassar o idioma)
+const paramsPorBotao = {};
+
+// emTempoReal = true quando a mudança veio da tela de configuração agora (não na abertura do Studio)
+function aplicarParametros(context, param, emTempoReal) {
   if (!param || typeof param !== 'object') return;
+  paramsPorBotao[context] = param;
+  let idioma = IDIOMAS.includes(param.language) ? param.language : '';
+  let idiomaEm = idioma ? Number(param.languageAt) || 0 : 0; // quando o idioma foi escolhido
+  // Uma tela de configuração desatualizada (ou um valor inválido) não apaga um idioma mais recente
+  const anterior = configsPorBotao[context];
+  if (anterior && anterior.idioma && anterior.idiomaEm > idiomaEm) {
+    idioma = anterior.idioma;
+    idiomaEm = anterior.idiomaEm;
+  }
   configsPorBotao[context] = {
     nome: String(param.playerName || '').trim(),
+    idioma,
+    idiomaEm,
     quando: Date.now(),
   };
+  const idiomaEmAntes = dados.idiomaEm;
   recalcularConfiguracao();
+  // Idioma novo escolhido agora: grava também nos outros botões, para não se perder
+  // se você remover o botão onde escolheu.
+  if (emTempoReal && dados.idiomaEm > idiomaEmAntes) repassarIdioma(context);
 }
 
 function recalcularConfiguracao() {
   let melhor = null;
+  let melhorIdioma = null;
   for (const ctx in configsPorBotao) {
     const c = configsPorBotao[ctx];
     // vale o último nome digitado em qualquer botão
     if (c.nome && (!melhor || c.quando > melhor.quando)) melhor = c;
+    // vale o idioma escolhido por último (pela data gravada junto com ele)
+    if (c.idioma && c.idiomaEm > 0 && (!melhorIdioma || c.idiomaEm > melhorIdioma.idiomaEm)) melhorIdioma = c;
   }
   dados.nomeConfigurado = melhor ? melhor.nome : '';
+  dados.idioma = melhorIdioma ? melhorIdioma.idioma : 'pt'; // nunca escolheu = português
+  dados.idiomaEm = melhorIdioma ? melhorIdioma.idiomaEm : 0;
 
   pedirRedesenho();
+}
+
+// Grava o idioma escolhido em todos os outros botões do deck
+function repassarIdioma(origem) {
+  for (const ctx in ACTIONS) {
+    if (ctx === origem) continue;
+    const atual = paramsPorBotao[ctx] || {};
+    if (atual.language === dados.idioma && Number(atual.languageAt) === dados.idiomaEm) continue;
+    const novo = Object.assign({}, atual, { language: dados.idioma, languageAt: dados.idiomaEm });
+    try {
+      $UD.sendParamFromPlugin(novo, ctx);
+      paramsPorBotao[ctx] = novo;
+    } catch (erro) {
+      registrarErro(erro);
+    }
+  }
 }
 
 // ---------------------------------------------------------------------
@@ -1138,13 +1468,19 @@ $UD.onAdd((evt) => {
   if (!ACTIONS[context]) {
     ACTIONS[context] = new RocketLeagueButton(context, actionType);
   }
-  aplicarParametros(context, evt.param); // configurações já salvas nesse botão
+  aplicarParametros(context, evt.param, false); // configurações já salvas nesse botão
   ACTIONS[context].draw();
 });
 
 // Chamado quando você muda algo na tela de configuração do botão
-$UD.onParamFromApp((evt) => aplicarParametros(evt.context, evt.param));
-$UD.onParamFromPlugin((evt) => aplicarParametros(evt.context, evt.param));
+$UD.onParamFromApp((evt) => aplicarParametros(evt.context, evt.param, true));
+$UD.onParamFromPlugin((evt) => aplicarParametros(evt.context, evt.param, true));
+
+// Chamado quando você aperta um botão no deck
+$UD.onRun((evt) => {
+  const botao = ACTIONS[evt.context];
+  if (botao) botao.aoApertar();
+});
 
 // A tela de configuração do botão pede o diagnóstico (caixa "Diagnóstico" com botão Copiar)
 $UD.onSendToPlugin((evt) => {
@@ -1161,7 +1497,9 @@ function montarDiagnostico() {
   }
 
   return {
-    versao: 'diag-11',
+    versao: 'diag-12',
+    idioma: dados.idioma,
+    idiomaEm: dados.idiomaEm,
     endereco: dados.urlAtual,
     conectado: dados.conectado,
     partidaAtiva: dados.partidaAtiva,
@@ -1189,6 +1527,7 @@ $UD.onClear((evt) => {
       const contexto = evt.param[i].context;
       delete ACTIONS[contexto];
       delete configsPorBotao[contexto];
+      delete paramsPorBotao[contexto];
     }
     recalcularConfiguracao();
   }

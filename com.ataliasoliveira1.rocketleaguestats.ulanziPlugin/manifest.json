@@ -1,9 +1,9 @@
 {
   "UUID": "com.ataliasoliveira1.rocketleaguestats",
   "Name": "Rocket League Stats",
-  "Version": "1.0.1",
+  "Version": "1.0.2",
   "Author": "Atalias Lô-Amí",
-  "Description": "Acompanhe o status da partida em tempo real no Rocket League! (placar, placar por time, tempo, stats, boost, boost por time, defesas, eventos)",
+  "Description": "Acompanhe o status da partida em tempo real no Rocket League! (placar, placar por time, tempo, stats, boost, boost por time, defesas com histórico, velocidade da bola, eventos)",
   "Category": "Games",
   "Icon": "icon.png",
   "URL": "https://github.com/AtaliasOliveira1/ulanzideck-rocket-league-stats",
@@ -176,7 +176,24 @@
           "Image": "icons/saves.png"
         }
       ],
-      "Tooltip": "Defesas de cada time e aviso quando alguém defende",
+      "Tooltip": "Defesas de cada time e aviso quando alguém defende. Aperte o botão para ver o histórico com nomes",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Velocidade da Bola",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.ballspeed",
+      "Icon": "icons/ballspeed.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/ballspeed.png"
+        }
+      ],
+      "Tooltip": "Velocidade da bola em tempo real (km/h), com o máximo da partida",
       "SupportedInMultiActions": false,
       "DisableAutomaticStates": true,
       "PropertyInspectorPath": "pi/index.html"
