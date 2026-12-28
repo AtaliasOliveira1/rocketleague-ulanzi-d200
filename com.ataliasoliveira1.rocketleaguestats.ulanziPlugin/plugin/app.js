@@ -124,6 +124,12 @@ const TEXTOS = {
     ultimaDefesa: 'ÚLTIMA DEFESA', nenhumaAinda: 'nenhuma ainda', semDefesas1: 'Nenhuma defesa', semDefesas2: 'registrada ainda',
     // Bola
     kmh: 'KM/H', maxBola: (n) => 'MÁX ' + n,
+    // Botões de uma estatística sua (título no topo, nome da estatística no painel)
+    tStatPontos: 'MEUS PONTOS', tStatGols: 'MEUS GOLS', tStatAssist: 'MINHAS ASSIST.', tStatChutes: 'MEUS CHUTES',
+    tStatDefesas: 'MINHAS DEFESAS', tStatToques: 'MEUS TOQUES', tStatDemos: 'MINHAS DEMOS',
+    rotPontos: 'PONTOS', rotGols: 'GOLS', rotAssist: 'ASSISTÊNCIAS', rotChutes: 'CHUTES AO GOL',
+    rotDefesas: 'DEFESAS', rotToques: 'TOQUES NA BOLA', rotDemos: 'DEMOLIÇÕES',
+    statEquipe: (n) => 'EQUIPE ' + n, statLider: 'LÍDER',
     // Telas de espera / erro
     desconectado: 'DESCONECTADO', abraJogo: 'Abra o Rocket League', conectado: 'CONECTADO', aguardando: 'AGUARDANDO PARTIDA',
     statsDesconexao: (a, f, c) => 'aberturas ' + a + ' | fechou ' + f + (c !== '' ? ' (cód. ' + c + ')' : ''),
@@ -157,6 +163,11 @@ const TEXTOS = {
     toastDefesa: 'SAVE!', toastDefesaEpica: 'EPIC SAVE!',
     ultimaDefesa: 'LAST SAVE', nenhumaAinda: 'none yet', semDefesas1: 'No saves', semDefesas2: 'recorded yet',
     kmh: 'KM/H', maxBola: (n) => 'MAX ' + n,
+    tStatPontos: 'MY POINTS', tStatGols: 'MY GOALS', tStatAssist: 'MY ASSISTS', tStatChutes: 'MY SHOTS',
+    tStatDefesas: 'MY SAVES', tStatToques: 'MY TOUCHES', tStatDemos: 'MY DEMOS',
+    rotPontos: 'POINTS', rotGols: 'GOALS', rotAssist: 'ASSISTS', rotChutes: 'SHOTS ON GOAL',
+    rotDefesas: 'SAVES', rotToques: 'BALL TOUCHES', rotDemos: 'DEMOLITIONS',
+    statEquipe: (n) => 'TEAM ' + n, statLider: 'TOP',
     desconectado: 'DISCONNECTED', abraJogo: 'Open Rocket League', conectado: 'CONNECTED', aguardando: 'WAITING FOR MATCH',
     statsDesconexao: (a, f, c) => 'opened ' + a + ' | closed ' + f + (c !== '' ? ' (code ' + c + ')' : ''),
     quadrosRecebidos: (n) => 'frames received: ' + n,
@@ -1058,6 +1069,52 @@ function desenharHistoricoDefesas(ctx, pagina) {
   texto(ctx, pagina + '/' + totalPaginasDefesas(), 72, 131, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 9, cor: COR.cinza, espaco: 1 });
 }
 
+// ----- Botões de UMA estatística sua: pontos, gols, assistências, chutes, defesas, toques, demolições -----
+// Mostra o número do seu jogador em destaque, o total da sua equipe e a sua posição entre
+// todos os jogadores da partida (★ LÍDER quando ninguém tem mais que você).
+// Para criar outro botão assim, basta acrescentar uma linha em STATS_INDIVIDUAIS (e no manifest).
+const STATS_INDIVIDUAIS = {
+  points: { campo: 'Score', titulo: 'tStatPontos', rotulo: 'rotPontos' },
+  goals: { campo: 'Goals', titulo: 'tStatGols', rotulo: 'rotGols' },
+  assists: { campo: 'Assists', titulo: 'tStatAssist', rotulo: 'rotAssist' },
+  shots: { campo: 'Shots', titulo: 'tStatChutes', rotulo: 'rotChutes' },
+  mysaves: { campo: 'Saves', titulo: 'tStatDefesas', rotulo: 'rotDefesas' },
+  touches: { campo: 'Touches', titulo: 'tStatToques', rotulo: 'rotToques' },
+  demos: { campo: 'Demos', titulo: 'tStatDemos', rotulo: 'rotDemos' },
+};
+
+function desenharStat(ctx, def) {
+  const eu = meuJogador();
+  if (!eu) return desenharSemJogador(ctx, tr(def.titulo));
+
+  const azul = eu.TeamNum !== 1;
+  const cor = azul ? COR.azul : COR.laranja;
+  const valorDe = (p) => Number(p[def.campo]) || 0;
+  const valor = valorDe(eu);
+  const totalEquipe = dados.jogadores.filter((p) => p.TeamNum === eu.TeamNum).reduce((soma, p) => soma + valorDe(p), 0);
+  const aFrente = dados.jogadores.filter((p) => valorDe(p) > valor).length; // quantos têm mais que você
+  const lider = valor > 0 && aFrente === 0;
+
+  fundoBase(ctx);
+  cabecalho(ctx, tr(def.titulo), { cor });
+  painel(ctx, 8, 28, 128, 92, {
+    raio: 16,
+    brilho: azul ? 'rgba(14,165,233,0.35)' : 'rgba(249,115,22,0.35)',
+    borda: azul ? 'rgba(56,189,248,0.50)' : 'rgba(251,146,60,0.50)',
+  });
+  texto(ctx, tr(def.rotulo), 72, 42, { fonte: FONTE_DISPLAY, tamanho: 9, cor, espaco: 2, peso: 700, largura: 116 });
+  texto(ctx, valor, 72, 78, {
+    fonte: FONTE_DISPLAY, peso: 700, tamanho: 64, cor, largura: 112,
+    brilho: azul ? 'rgba(56,189,248,0.7)' : 'rgba(251,146,60,0.7)',
+  });
+  texto(ctx, cortar(eu.Name, 16), 72, 108, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 12, largura: 112 });
+
+  texto(ctx, tr('statEquipe', totalEquipe), 10, 132, { tamanho: 10, cor: COR.cinza, peso: 600, alinhar: 'left', largura: 72 });
+  texto(ctx, lider ? '★ ' + tr('statLider') : valor > 0 ? '#' + (aFrente + 1) : '--', 134, 132, {
+    fonte: FONTE_DISPLAY, peso: 700, tamanho: 10, cor: lider ? COR.ambarClaro : COR.cinza, alinhar: 'right', espaco: 1, largura: 60,
+  });
+}
+
 // A barra da velocidade da bola enche até este valor (km/h)
 const ESCALA_BOLA_KMH = 140;
 
@@ -1271,6 +1328,13 @@ const CHAVES_TITULO = {
 };
 function tituloDoBotao(tipo) {
   return tr(CHAVES_TITULO[tipo] || 'tRocketLeague');
+}
+
+// Registra os botões de estatística pessoal (um desenho e um título para cada)
+for (const tipo of Object.keys(STATS_INDIVIDUAIS)) {
+  const def = STATS_INDIVIDUAIS[tipo];
+  DESENHOS[tipo] = (ctx) => desenharStat(ctx, def);
+  CHAVES_TITULO[tipo] = def.titulo;
 }
 
 class RocketLeagueButton {
@@ -1497,7 +1561,7 @@ function montarDiagnostico() {
   }
 
   return {
-    versao: 'diag-12',
+    versao: 'diag-13',
     idioma: dados.idioma,
     idiomaEm: dados.idiomaEm,
     endereco: dados.urlAtual,

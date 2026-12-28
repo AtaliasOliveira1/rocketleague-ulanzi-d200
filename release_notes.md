@@ -12,6 +12,11 @@
 - Botão de defesas agora mostra o histórico com os nomes ao ser apertado;
 - Adicionada opção de idioma dos botões (português/inglês) na configuração do Ulanzi Studio.
 
+
+## v1.0.3
+
+- Adicionados botões individuais para Pontos, Gols, Assistências, Chutes ao Gol, Defesas, Toques na Bola e Demolições, com o total da equipe e a sua posição na partida.
+
 ---
 
 ## v1.0.1 (English)
@@ -27,4 +32,8 @@
 - Added button to monitor real-time ball speed;
 - Saves button now displays the history with player names when pressed;
 - Added button language option (Portuguese/English) in Ulanzi Studio settings.
-```[cite: 1]
+
+
+## v1.0.3 (English)
+
+- Added individual buttons for Points, Goals, Assists, Shots on Goal, Saves, Ball Touches and Demolitions, with the team total and your ranking in the match.

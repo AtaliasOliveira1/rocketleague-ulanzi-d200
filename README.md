@@ -1,6 +1,6 @@
 # 🚀 Rocket League Stats - Plugin Ulanzi
 
-![Version](https://img.shields.io/badge/version-1.0.2-blue)
+![Version](https://img.shields.io/badge/version-1.0.3-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -24,6 +24,7 @@ Acompanhe o status da partida em tempo real no Rocket League diretamente no seu 
 | ⏱️ **Tempo** | Tempo de jogo atual, arena e velocidade da bola (km/h) |
 | ⚽ **Velocidade da Bola** | Velocidade da bola em **tempo real** (km/h), com a cor do último time que tocou nela, uma barra de velocidade e o **máximo da partida** |
 | 📊 **Meus Stats** | Estatísticas do seu jogador (pontos, gols, assistências) |
+| 🔢 **Meus Pontos / Meus Gols / Minhas Assistências / Meus Chutes ao Gol / Minhas Defesas / Meus Toques na Bola / Minhas Demolições** | **Um botão para cada estatística** do seu jogador: o número em destaque, o total da sua equipe e a sua posição entre todos os jogadores (**★ LÍDER** quando ninguém tem mais que você) |
 | 🔋 **Boost** | Nível de boost atual do seu jogador |
 | 🔵 **Boost Azul** | Média de boost do time azul + uma barra por jogador (veja a observação abaixo) |
 | 🟠 **Boost Laranja** | Média de boost do time laranja + uma barra por jogador (veja a observação abaixo) |
@@ -115,7 +116,7 @@ Salve o arquivo. O WebSocket fica fixo em `ws://127.0.0.1:49124`.
   - Placar (ou **Placar Azul** e **Placar Laranja**, um número em cada botão)
   - Tempo
   - **Velocidade da Bola**
-  - Meus Stats
+  - Meus Stats (ou um botão para cada estatística: **Meus Gols**, **Minhas Assistências**, **Meus Chutes ao Gol**, **Minhas Defesas**, **Meus Toques na Bola**, **Minhas Demolições**, **Meus Pontos**)
   - Boost (ou **Boost Azul** e **Boost Laranja**, para o boost por time)
   - Defesas (aperte para ver o histórico)
   - Eventos
@@ -185,7 +186,7 @@ Este plugin é desenvolvido em JavaScript e utiliza:
 ## 📝 Informações
 
 - **Autor**: Atalias Lô-Amí
-- **Versão**: 1.0.2
+- **Versão**: 1.0.3
 - **Categoria**: Jogos
 - **Repositório**: [GitHub](https://github.com/AtaliasOliveira1/ulanzideck-rocket-league-stats)
 
