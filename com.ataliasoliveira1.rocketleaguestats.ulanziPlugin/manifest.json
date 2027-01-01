@@ -1,9 +1,9 @@
 {
   "UUID": "com.ataliasoliveira1.rocketleaguestats",
   "Name": "Rocket League Stats",
-  "Version": "1.0.3",
+  "Version": "1.1.0",
   "Author": "Atalias Lô-Amí",
-  "Description": "Acompanhe o status da partida em tempo real no Rocket League! (placar, placar por time, tempo, stats, uma estatística por botão, boost, boost por time, defesas com histórico, velocidade da bola, eventos)",
+  "Description": "Acompanhe a partida de Rocket League em tempo real no Ulanzi Deck: placar, tempo, stats, boost, defesas e gols com histórico, posse de bola, velocidade da bola e do seu carro, ranking, resumo da sessão, feed ao vivo, avisos grandes (opcionalmente em todos os botões) e cores reais das equipes.",
   "Category": "Games",
   "Icon": "icon.png",
   "URL": "https://github.com/AtaliasOliveira1/ulanzideck-rocket-league-stats",
@@ -313,6 +313,74 @@
         }
       ],
       "Tooltip": "Suas demolições na partida, o total da equipe e sua posição entre os jogadores",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Posse de Bola",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.possession",
+      "Icon": "icons/possession.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/possession.png"
+        }
+      ],
+      "Tooltip": "Posse de bola de cada equipe (apertar alterna partida inteira / último minuto)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Meu Carro",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.carspeed",
+      "Icon": "icons/carspeed.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/carspeed.png"
+        }
+      ],
+      "Tooltip": "Velocidade do seu carro em tempo real (apertar zera a máxima)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Ranking",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.ranking",
+      "Icon": "icons/ranking.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/ranking.png"
+        }
+      ],
+      "Tooltip": "Ranking de pontos da partida (apertar pagina)",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "pi/index.html"
+    },
+    {
+      "Name": "Sessão",
+      "UUID": "com.ataliasoliveira1.rocketleaguestats.session",
+      "Icon": "icons/session.png",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/session.png"
+        }
+      ],
+      "Tooltip": "Resumo da sessão: vitórias, derrotas e seus números acumulados",
       "SupportedInMultiActions": false,
       "DisableAutomaticStates": true,
       "PropertyInspectorPath": "pi/index.html"

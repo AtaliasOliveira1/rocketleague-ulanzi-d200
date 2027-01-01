@@ -50,6 +50,16 @@
       </div>
 
       <div class="campo">
+        <label class="titulo" for="alertsAll" data-i18n="tituloAvisos">Avisos grandes (gol, defesa, trave...)</label>
+        <select id="alertsAll" name="alertsAll">
+          <option value="nao" data-i18n="avisosUm">Só no botão daquele assunto (padrão)</option>
+          <option value="sim" data-i18n="avisosTodos">Em todos os botões ao mesmo tempo</option>
+        </select>
+        <input type="hidden" id="alertsAllAt" name="alertsAllAt" value="" />
+        <div class="dica" data-i18n="dicaAvisos">Por padrão, o aviso grande aparece só no botão daquele assunto (gol no placar, defesa nas defesas, trave na bola...). Se quiser, ative aqui para ele aparecer em todos os botões ao mesmo tempo. Vale para todos os botões e fica salvo.</div>
+      </div>
+
+      <div class="campo">
         <label class="titulo" for="playerName" data-i18n="tituloNome">Seu nome no Rocket League</label>
         <input id="playerName" name="playerName" type="text" autocomplete="off"
                placeholder="Ex.: Turquia-_-" data-i18n-ph="phNome" />
@@ -69,7 +79,7 @@
         </div>
         <div class="dica" data-i18n="blocoIni" style="background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid #334155; font-family: Consolas, monospace; font-size: 11px; white-space: pre; margin-top: 8px;">
 1. Abra o arquivo:
-C:\Users\Turquia\Documents\My Games\Rocket League\TAGame\Config\TAStatsAPI.ini
+%USERPROFILE%\Documents\My Games\Rocket League\TAGame\Config\TAStatsAPI.ini
 
 2. Cole o texto abaixo dentro do arquivo:
 
@@ -118,6 +128,10 @@ PacketSendRate=10
       pt: {
         tituloIdioma: 'Idioma dos botões',
         dicaIdioma: 'Vale para todos os botões do plugin e fica salvo. O padrão é português.',
+        tituloAvisos: 'Avisos grandes (gol, defesa, trave...)',
+        avisosTodos: 'Em todos os botões ao mesmo tempo',
+        avisosUm: 'Só no botão daquele assunto (padrão)',
+        dicaAvisos: 'Por padrão, o aviso grande aparece só no botão daquele assunto (gol no placar, defesa nas defesas, trave na bola...). Se quiser, ative aqui para ele aparecer em todos os botões ao mesmo tempo. Vale para todos os botões e fica salvo.',
         tituloNome: 'Seu nome no Rocket League', phNome: 'Ex.: Turquia-_-',
         dicaNome: 'Digite exatamente como aparece no jogo. Serve para os botões <b>Meus Stats</b> e <b>Boost</b> saberem quem é você. O nome vale para todos os botões do plugin (basta preencher em um deles). Se deixar vazio, o plugin tenta descobrir sozinho.',
         tituloIni: 'Configuração do Rocket League',
@@ -131,6 +145,10 @@ PacketSendRate=10
       en: {
         tituloIdioma: 'Button language',
         dicaIdioma: 'Applies to all plugin buttons and stays saved. The default is Portuguese.',
+        tituloAvisos: 'Big alerts (goal, save, post...)',
+        avisosTodos: 'On all buttons at the same time',
+        avisosUm: 'Only on that topic\u2019s button (default)',
+        dicaAvisos: 'By default, the big alert shows only on that topic\u2019s button (goal on the score, save on saves, post on the ball...). Turn it on here to show it on all buttons at the same time. Applies to all buttons and stays saved.',
         tituloNome: 'Your name in Rocket League', phNome: 'E.g.: Turquia-_-',
         dicaNome: 'Type it exactly as it appears in the game. It lets the <b>My Stats</b> and <b>Boost</b> buttons know who you are. The name applies to all plugin buttons (just fill it in on one of them). If you leave it empty, the plugin tries to find you on its own.',
         tituloIni: 'Rocket League setup',
@@ -152,6 +170,12 @@ PacketSendRate=10
       document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = T(el.dataset.i18nHtml); });
       document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = T(el.dataset.i18nPh); });
     }
+
+    const campoAvisos = document.querySelector('#alertsAll');
+    const campoAvisosEm = document.querySelector('#alertsAllAt');
+    campoAvisos.addEventListener('change', () => {
+      campoAvisosEm.value = String(Date.now());
+    });
 
     const campoIdioma = document.querySelector('#language');
     const campoIdiomaEm = document.querySelector('#languageAt');

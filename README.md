@@ -1,6 +1,6 @@
 # 🚀 Rocket League Stats - Plugin Ulanzi
 
-![Version](https://img.shields.io/badge/version-1.0.3-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -29,7 +29,11 @@ Acompanhe o status da partida em tempo real no Rocket League diretamente no seu 
 | 🔵 **Boost Azul** | Média de boost do time azul + uma barra por jogador (veja a observação abaixo) |
 | 🟠 **Boost Laranja** | Média de boost do time laranja + uma barra por jogador (veja a observação abaixo) |
 | 🧤 **Defesas** | Total de defesas de cada time, última defesa e um aviso grande quando alguém defende. **Aperte o botão** para ver o histórico com os nomes |
-| 📢 **Eventos** | Feed de eventos (gols, defesas, toques na bola, fim de jogo) |
+| 📢 **Eventos** | Feed de eventos (gols, defesas, traves, demolições, toques na bola, fim de jogo) |
+| 🎯 **Posse de Bola** | Posse de bola de cada equipe em %, com barra nas cores das equipes. **Aperte** para alternar entre partida inteira e último minuto |
+| 🏎️ **Meu Carro** | Velocidade do seu carro em tempo real (velocímetro), status (supersônico, parede, drift, no ar) e máxima da partida. **Aperte** para zerar a máxima |
+| 🏅 **Ranking** | Ranking de pontos da partida, com você destacado. **Aperte** para paginar |
+| 📈 **Sessão** | Vitórias/derrotas e seus gols/assistências/defesas acumulados desde que o plugin abriu. **Aperte** para ver as médias por partida; **toque duplo** zera |
 
 > ⚠️ **Sobre o Boost Azul / Boost Laranja:** o Rocket League só envia o boost do **seu** carro.
 > O boost de colegas e adversários só é enviado quando você está em **modo espectador**.
@@ -45,6 +49,27 @@ Aperte o botão **Defesas** durante a partida:
 - **Sem tocar por 10 segundos**, ele volta sozinho ao resumo.
 - Quando alguém defende, o aviso grande aparece na hora, mesmo com o histórico aberto.
 - O histórico guarda as últimas 50 defesas e é zerado quando uma nova partida começa.
+
+### 🎨 Cores reais das equipes
+
+Quando uma equipe tem nome e cores personalizados (por exemplo em torneios ou no
+modo de equipes do jogo), os botões usam as **cores reais da equipe** enviadas pelo
+jogo (`ColorPrimary` / `ColorSecondary`): placar, boost por time, defesas, feed de
+eventos, avisos de gol/defesa, seus stats e a velocidade da bola mudam junto.
+Cores escuras demais são clareadas automaticamente para não sumirem no fundo do
+botão. Sem cor personalizada, vale o azul/laranja de sempre.
+
+### 📣 Avisos grandes em todos os botões
+
+Quando sai um gol, uma defesa, uma bola na trave ou uma demolição, o aviso grande
+aparece **só no botão daquele assunto** (placar no gol, defesas na defesa, bola na
+trave...). Se preferir o aviso **em todos os botões do plugin ao mesmo tempo**, para
+ficar bem visível, ative na configuração de qualquer botão, no campo **Avisos
+grandes**. A escolha fica salva.
+
+Apertar um botão de **placar** mostra o **histórico de gols** (quem fez, quem deu a
+assistência, velocidade e relógio). O botão **Tempo** pulsa vermelho nos últimos
+10 segundos e dourado na prorrogação, e a contagem do kickoff (3-2-1) aparece nos botões.
 
 ### 🌐 Idioma dos botões (português / inglês)
 
@@ -186,7 +211,7 @@ Este plugin é desenvolvido em JavaScript e utiliza:
 ## 📝 Informações
 
 - **Autor**: Atalias Lô-Amí
-- **Versão**: 1.0.3
+- **Versão**: 1.0.4
 - **Categoria**: Jogos
 - **Repositório**: [GitHub](https://github.com/AtaliasOliveira1/ulanzideck-rocket-league-stats)
 

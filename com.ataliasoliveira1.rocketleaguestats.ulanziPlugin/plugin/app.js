@@ -141,6 +141,31 @@ const TEXTOS = {
     erroTitulo: 'ERRO', desconhecido: 'desconhecido',
     semJogador: 'SEM JOGADOR', semJog1: 'Digite seu nome na', semJog2: 'config do botão no', semJog3: 'Ulanzi Studio',
     jogador: 'Jogador',
+    // Posse de bola / histórico de gols / trave / demolição
+    tPosse: 'POSSE DE BOLA', possePartida: 'PARTIDA INTEIRA', posseMinuto: 'ÚLTIMO MINUTO', posseSemDados: 'sem dados ainda',
+    tHistGols: 'HIST. DE GOLS', semGols1: 'Nenhum gol', semGols2: 'registrado ainda',
+    toastAssist: (n) => 'assistência de ' + n, evGolAssist: (n, a) => 'GOL: ' + n + ' (assist. ' + a + ')',
+    toastTrave: 'NA TRAVE!', evTrave: (n) => 'Trave: ' + n, traves: (a, b) => 'traves ' + a + '×' + b,
+    toastDemoliu: 'DEMOLIU!', toastDemolido: 'DEMOLIDO!', evDemolicao: (n, v) => 'Demolição: ' + n + (v ? ' → ' + v : ''),
+    demolidoPor: (n) => 'por ' + n,
+    // Feed traduzido (StatfeedEvent)
+    statAssist: 'Assistência', statChute: 'Chute', statGol: 'Gol', statHatTrick: 'Hat-trick',
+    statGolAereo: 'Gol aéreo', statGolBicicleta: 'Gol de bicicleta', statGolLongo: 'Gol de longe',
+    statGolTartaruga: 'Gol tartaruga', statGolProrrogacao: 'Gol na prorrogação', statMvp: 'MVP',
+    statExterminio: 'Extermínio', statPrimeiroToque: 'Primeiro toque', statCentralizacao: 'Centralização',
+    statAfastamento: 'Afastamento', statFlipReset: 'Flip reset', statSalvador: 'Salvador', statArmador: 'Armador',
+    // Velocidade do carro
+    tCarro: 'MEU CARRO', carroMax: (n) => 'MÁX ' + n + ' km/h', semDadosCarro: 'SEM DADOS DE VELOCIDADE',
+    carroParede: 'NA PAREDE', carroDrift: 'DRIFT', carroNoAr: 'NO AR', carroNoChao: 'NO CHÃO',
+    carroDemolido: 'DEMOLIDO', carroVoltando: (s) => 'voltando em ' + s + 's',
+    // Ranking / sessão
+    tRanking: 'RANKING', rankingVazio: 'sem jogadores ainda',
+    tSessao: 'SESSÃO', sessaoPartidas: (n) => n + (n === 1 ? ' partida' : ' partidas'),
+    sessaoVitorias: 'VITÓRIAS', sessaoDerrotas: 'DERROTAS', sessaoMedias: 'MÉDIAS POR PARTIDA',
+    sessaoResumo: 'RESUMO DA SESSÃO', sessaoNenhuma: 'nenhuma partida ainda', sessaoZerada: 'SESSÃO ZERADA',
+    porPartida: '/partida',
+    // Contagem do kickoff
+    contagemVai: 'VAI!', contagemKickoff: 'SAÍDA DE BOLA', contagemPrepara: 'PREPARA...',
   },
   en: {
     azul: 'BLUE', laranja: 'ORANGE', timeAzul: 'Blue Team', timeLaranja: 'Orange Team', umTime: 'a team',
@@ -178,6 +203,26 @@ const TEXTOS = {
     erroTitulo: 'ERROR', desconhecido: 'unknown',
     semJogador: 'NO PLAYER', semJog1: 'Type your name in', semJog2: 'the button settings in', semJog3: 'Ulanzi Studio',
     jogador: 'Player',
+    tPosse: 'BALL POSSESSION', possePartida: 'FULL MATCH', posseMinuto: 'LAST MINUTE', posseSemDados: 'no data yet',
+    tHistGols: 'GOAL HISTORY', semGols1: 'No goals', semGols2: 'recorded yet',
+    toastAssist: (n) => 'assist by ' + n, evGolAssist: (n, a) => 'GOAL: ' + n + ' (assist ' + a + ')',
+    toastTrave: 'OFF THE POST!', evTrave: (n) => 'Post: ' + n, traves: (a, b) => 'posts ' + a + '×' + b,
+    toastDemoliu: 'DEMOLISHED!', toastDemolido: 'DEMOLISHED!', evDemolicao: (n, v) => 'Demolition: ' + n + (v ? ' → ' + v : ''),
+    demolidoPor: (n) => 'by ' + n,
+    statAssist: 'Assist', statChute: 'Shot', statGol: 'Goal', statHatTrick: 'Hat Trick',
+    statGolAereo: 'Aerial Goal', statGolBicicleta: 'Bicycle Goal', statGolLongo: 'Long Goal',
+    statGolTartaruga: 'Turtle Goal', statGolProrrogacao: 'Overtime Goal', statMvp: 'MVP',
+    statExterminio: 'Extermination', statPrimeiroToque: 'First Touch', statCentralizacao: 'Centering',
+    statAfastamento: 'Clear', statFlipReset: 'Flip Reset', statSalvador: 'Savior', statArmador: 'Playmaker',
+    tCarro: 'MY CAR', carroMax: (n) => 'MAX ' + n + ' km/h', semDadosCarro: 'NO SPEED DATA',
+    carroParede: 'ON THE WALL', carroDrift: 'POWERSLIDING', carroNoAr: 'IN THE AIR', carroNoChao: 'ON THE GROUND',
+    carroDemolido: 'DEMOLISHED', carroVoltando: (s) => 'back in ' + s + 's',
+    tRanking: 'RANKING', rankingVazio: 'no players yet',
+    tSessao: 'SESSION', sessaoPartidas: (n) => n + (n === 1 ? ' match' : ' matches'),
+    sessaoVitorias: 'WINS', sessaoDerrotas: 'LOSSES', sessaoMedias: 'PER-MATCH AVERAGES',
+    sessaoResumo: 'SESSION SUMMARY', sessaoNenhuma: 'no matches yet', sessaoZerada: 'SESSION RESET',
+    porPartida: '/match',
+    contagemVai: 'GO!', contagemKickoff: 'KICKOFF', contagemPrepara: 'GET READY...',
   },
 };
 
@@ -227,12 +272,10 @@ const dados = {
   alvo: null,          // jogador que a câmera está focando (Game.Target)
 
   eventos: [],         // feed ao vivo (mais novo primeiro)
-  toast: null,         // aviso grande (gol / fim de partida) por 4,5 segundos
 
   // --- Defesas ---
   savesPorJogador: {}, // contador "Saves" de cada jogador (para perceber quando alguém defende)
   ultimaDefesa: null,  // { nome, time, epica, quando } da defesa mais recente
-  defesaToast: null,   // aviso grande de defesa por 4,5 segundos
 
   nomeConfigurado: '', // seu nome, vindo da configuração do botão no Ulanzi Studio
 
@@ -246,6 +289,37 @@ const dados = {
   // --- Bola em tempo real ---
   bolaMax: 0,          // maior velocidade da bola na partida (km/h)
   bolaTime: null,      // time que tocou por último na bola (0 azul, 1 laranja)
+
+  // --- Avisos grandes (gol, defesa, trave, demolição, fim) ---
+  aviso: null,         // aviso atual: { tipo, nome, time, vel, assist, vitima, epica, quando, ate }
+  avisosTodos: false,  // true = aviso em TODOS os botões; padrão: só no botão do assunto
+  avisosTodosEm: 0,    // quando essa opção foi escolhida (a mais recente vale)
+
+  // --- Posse de bola (tempo com o último toque de cada equipe) ---
+  posseTempo: [0, 0],  // segundos acumulados de cada equipe na partida
+  posseAmostras: [],   // amostras recentes { em, time, dt } para o "último minuto"
+  posseUltimoEm: 0,    // horário da última amostra
+  posseUltimoTime: null,
+
+  // --- Gols e traves ---
+  historicoGols: [],   // { nome, time, assist, vel, relogio, quando } (mais novo primeiro)
+  traves: [0, 0],      // bolas na trave de cada equipe
+  ultimaTraveEm: 0,    // para não contar a mesma trave duas vezes
+
+  // --- Meu carro ---
+  carroMax: 0,         // maior velocidade do meu carro na partida (km/h)
+  euDemolidoDesde: 0,  // quando meu carro foi demolido (0 = não está demolido)
+  euDemolidoPor: '',   // quem me demoliu
+
+  // --- Efeitos ---
+  contagem: null,      // contagem do kickoff { inicio, ate }
+  vaiAte: 0,           // "VAI!" logo depois da contagem
+  placarAnterior: [0, 0],
+  placarPop: null,     // { time, em } para o número do placar "pular" no gol
+
+  // --- Sessão (desde que o plugin abriu; zera ao reiniciar o Ulanzi Studio) ---
+  partidaId: '',       // identifica a partida atual (MatchGuid ou horário de início)
+  sessao: { partidas: 0, vitorias: 0, derrotas: 0, pontos: 0, gols: 0, assist: 0, defesas: 0, chutes: 0, toques: 0, demos: 0, ultimaContada: '' },
 };
 
 function logar(texto) {
@@ -313,9 +387,9 @@ function conectar() {
     if (s !== socket) return;
     dados.fechamentos++;
     dados.ultimoCodigo = evento && evento.code !== undefined ? evento.code : '';
-    // Mantemos os últimos dados na tela (como o seu dashboard faz);
-    // só a bolinha do canto fica vermelha até reconectar.
+    // Jogo fechado ou conexão caiu: os botões mostram DESCONECTADO até reconectar.
     dados.conectado = false;
+    dados.partidaAtiva = false;
     pedirRedesenho();
     agendarReconexao();
   };
@@ -348,6 +422,7 @@ function reconectarAgora() {
   const antigo = socket;
   socket = null; // os eventos do socket antigo passam a ser ignorados
   dados.conectado = false;
+  dados.partidaAtiva = false;
   if (antigo) {
     try { antigo.close(); } catch (e) { /* ignora */ }
   }
@@ -460,6 +535,18 @@ function processarMensagem(msg) {
       }
       if (jogo.Ball && (jogo.Ball.TeamNum === 0 || jogo.Ball.TeamNum === 1)) dados.bolaTime = jogo.Ball.TeamNum;
       dados.alvo = jogo.Target && jogo.Target.Name ? jogo.Target : null;
+      if (d.MatchGuid) dados.partidaId = String(d.MatchGuid);
+      // Placar mudou? Marca para o número "pular" no botão (efeito visual)
+      for (const n of [0, 1]) {
+        const placar = placarDoTime(n);
+        if (placar > dados.placarAnterior[n]) {
+          dados.placarPop = { time: n, em: Date.now() };
+          agendarAnimacao();
+        }
+        dados.placarAnterior[n] = placar;
+      }
+      atualizarPosse();
+      atualizarMeuCarro();
       detectarDefesas();
       break;
     }
@@ -474,7 +561,34 @@ function processarMensagem(msg) {
       dados.eventos = [];
       dados.temVencedor = false;
       dados.bolaMax = 0;
+      dados.bolaTime = null;
+      dados.times = []; // cores/nomes da partida anterior não valem para a nova
+      dados.partidaId = d.MatchGuid ? String(d.MatchGuid) : 'inicio-' + Date.now();
+      dados.historicoGols = [];
+      dados.traves = [0, 0];
+      dados.posseTempo = [0, 0];
+      dados.posseAmostras = [];
+      dados.posseUltimoEm = 0;
+      dados.posseUltimoTime = null;
+      dados.carroMax = 0;
+      dados.euDemolidoDesde = 0;
+      dados.euDemolidoPor = '';
+      dados.placarAnterior = [0, 0];
+      dados.placarPop = null;
+      for (const contexto in ACTIONS) ACTIONS[contexto].pagina = 0;
       resetarDefesas();
+      break;
+
+    case 'CountdownBegin': // contagem do kickoff: efeito 3-2-1 nos botões
+      dados.contagem = { inicio: Date.now(), ate: Date.now() + 3000 };
+      dados.posseUltimoEm = 0; // posse não conta durante a contagem
+      agendarAnimacao();
+      break;
+
+    case 'RoundStarted': // a bola rolou: mostra "VAI!" rapidinho
+      dados.contagem = null;
+      dados.vaiAte = Date.now() + 700;
+      agendarAnimacao();
       break;
 
     case 'BallHit': {
@@ -486,19 +600,43 @@ function processarMensagem(msg) {
       }
       if (quem) {
         // Toques são muito frequentes: o novo substitui o toque anterior no topo do feed
-        adicionarEvento('Toque: ' + quem.Name, corDoTime(quem.TeamNum), 'toque', { nome: quem.Name });
+        adicionarEvento('Toque: ' + quem.Name, corDoTime(quem.TeamNum), 'toque', { nome: quem.Name, time: quem.TeamNum });
       }
       break;
     }
 
     case 'GoalScored': {
       const autor = d.Scorer || {};
-      const nome = autor.Name || tr('jogador');
+      if (!autor.Name) break; // gol "fantasma" que o jogo manda no fim do replay
+      const nome = autor.Name;
+      const assist = d.Assister && d.Assister.Name ? d.Assister.Name : '';
       const uu = d.GoalSpeed || d.BallSpeed || (d.Ball && d.Ball.Speed);
       const velKmh = uu ? Math.round(uu * UU_PARA_KMH) : null;
-      adicionarEvento('GOL: ' + nome, corDoTime(autor.TeamNum), 'gol', { nome });
+      // Mesmo gol avisado duas vezes seguidas (replay) conta uma vez só
+      const ultimo = dados.historicoGols[0];
+      if (ultimo && ultimo.nome === nome && Date.now() - ultimo.quando < 3000) break;
+      dados.historicoGols.unshift({
+        nome, time: autor.TeamNum, assist, vel: velKmh,
+        relogio: formatarTempo(dados.segundos), quando: Date.now(),
+      });
+      dados.historicoGols = dados.historicoGols.slice(0, 50);
+      adicionarEvento('GOL: ' + nome, corDoTime(autor.TeamNum), 'gol', { nome, time: autor.TeamNum, assist });
       if (!dados.replay) {
-        mostrarToast('gol', nome, autor.TeamNum, velKmh);
+        mostrarAviso({ tipo: 'gol', nome, time: autor.TeamNum, vel: velKmh, assist });
+      }
+      break;
+    }
+
+    case 'CrossbarHit': { // bola na trave
+      const toque = d.BallLastTouch || {};
+      const quem = toque.Player || {};
+      if (Date.now() - dados.ultimaTraveEm < 1000) break; // mesma trave, um aviso só
+      dados.ultimaTraveEm = Date.now();
+      const velKmh = d.BallSpeed ? Math.round(d.BallSpeed * UU_PARA_KMH) : null;
+      if (quem.TeamNum === 0 || quem.TeamNum === 1) dados.traves[quem.TeamNum]++;
+      adicionarEvento('Trave: ' + (quem.Name || ''), corDoTime(quem.TeamNum), 'trave', { nome: quem.Name || '', time: quem.TeamNum });
+      if (!dados.replay) {
+        mostrarAviso({ tipo: 'trave', nome: quem.Name || '', time: quem.TeamNum, vel: velKmh });
       }
       break;
     }
@@ -512,7 +650,26 @@ function processarMensagem(msg) {
         registrarDefesa(alvo.Name || tr('jogador'), alvo.TeamNum, /epic|épic/i.test(rotulo), 'evento');
         break;
       }
-      adicionarEvento((d.Type || d.EventName || 'Evento') + ': ' + (alvo.Name || ''), corDoTime(alvo.TeamNum), 'stat');
+      if (/demol/i.test(rotulo)) {
+        // Demolição: o jogo manda quem demoliu e quem foi demolido
+        const vitima = d.SecondaryTarget || {};
+        adicionarEvento('Demolição: ' + (alvo.Name || ''), corDoTime(alvo.TeamNum), 'demolicao',
+          { nome: alvo.Name || '', vitima: vitima.Name || '', time: alvo.TeamNum });
+        if (!dados.replay) {
+          const eu = meuJogador();
+          const souVitima = eu && vitima.Name && vitima.Name.toLowerCase() === eu.Name.toLowerCase();
+          if (souVitima) {
+            mostrarAviso({ tipo: 'demolido', nome: alvo.Name || '', time: alvo.TeamNum });
+          } else {
+            mostrarAviso({ tipo: 'demolicao', nome: alvo.Name || '', vitima: vitima.Name || '', time: alvo.TeamNum });
+          }
+        }
+        break;
+      }
+      // Outros eventos (assistência, hat-trick, gol aéreo...): feed traduzido
+      const chave = chaveDoStatfeed(d.EventName, d.Type);
+      adicionarEvento((d.Type || d.EventName || 'Evento') + ': ' + (alvo.Name || ''), corDoTime(alvo.TeamNum), 'stat',
+        { nome: alvo.Name || '', time: alvo.TeamNum, chave, rotuloOriginal: d.Type || d.EventName || '' });
       break;
     }
 
@@ -521,7 +678,8 @@ function processarMensagem(msg) {
       const quem = venceu === 0 ? 'Time Azul' : venceu === 1 ? 'Time Laranja' : 'Fim de jogo';
       dados.temVencedor = true;
       adicionarEvento('Fim: ' + quem, corDoTime(venceu), 'fim', { time: venceu });
-      mostrarToast('fim', '', venceu, null);
+      registrarSessao(venceu);
+      mostrarAviso({ tipo: 'fim', nome: '', time: venceu });
       break;
     }
 
@@ -534,6 +692,12 @@ function processarMensagem(msg) {
       dados.temVencedor = false;
       dados.bolaKmh = null;
       dados.bolaMax = 0;
+      dados.bolaTime = null;
+      dados.aviso = null;
+      dados.contagem = null;
+      dados.posseUltimoEm = 0;
+      dados.posseUltimoTime = null;
+      dados.euDemolidoDesde = 0;
       resetarDefesas();
       break;
   }
@@ -553,54 +717,241 @@ function adicionarEvento(texto, cor, tipo, extra) {
 }
 
 function nomeDoVencedor(venceu) {
-  if (venceu === 0) return tr('timeAzul');
-  if (venceu === 1) return tr('timeLaranja');
+  if (venceu === 0 || venceu === 1) return nomeOriginalDaEquipe(venceu);
   return tr('fimDeJogo');
 }
 
 function textoDoEvento(e) {
   const x = e.extra;
-  if (!x) return e.texto; // eventos do próprio jogo (Statfeed) já vêm escritos
+  if (!x) return e.texto;
   switch (e.tipo) {
     case 'toque': return tr('evToque', x.nome);
-    case 'gol': return tr('evGol', x.nome);
+    case 'gol': return x.assist ? tr('evGolAssist', x.nome, x.assist) : tr('evGol', x.nome);
     case 'defesa': return tr(x.epica ? 'evDefesaEpica' : 'evDefesa', x.nome);
+    case 'trave': return tr('evTrave', x.nome);
+    case 'demolicao': return tr('evDemolicao', x.nome, x.vitima);
+    case 'stat': return (x.chave ? tr(x.chave) : x.rotuloOriginal) + ': ' + x.nome;
     case 'fim': return tr('evFim', nomeDoVencedor(x.time));
     default: return e.texto;
   }
 }
 
-// Aviso grande que aparece por 4,5 segundos (como o banner do dashboard)
-// tipo: 'gol' ou 'fim'. O texto é montado na hora de desenhar (montarToast).
-function mostrarToast(tipo, nome, numeroDoTime, velKmh) {
-  dados.toast = { tipo, nome, time: numeroDoTime, vel: velKmh, ate: Date.now() + 4500 };
-  setTimeout(pedirRedesenho, 4700); // redesenha quando o aviso expirar
+// Traduz o nome do evento do Statfeed para a chave de texto do plugin.
+// Se não reconhecer, devolve '' e o feed mostra o texto original do jogo.
+function chaveDoStatfeed(eventName, type) {
+  const rotulo = (String(eventName || '') + ' ' + String(type || '')).toLowerCase();
+  const mapa = [
+    [/hat.?trick/, 'statHatTrick'],
+    [/aerial/, 'statGolAereo'],
+    [/bicycle/, 'statGolBicicleta'],
+    [/long.?goal/, 'statGolLongo'],
+    [/turtle/, 'statGolTartaruga'],
+    [/overtime.?goal/, 'statGolProrrogacao'],
+    [/extermination/, 'statExterminio'],
+    [/flip.?reset/, 'statFlipReset'],
+    [/first.?touch/, 'statPrimeiroToque'],
+    [/centering|centrali/, 'statCentralizacao'],
+    [/clear/, 'statAfastamento'],
+    [/savior/, 'statSalvador'],
+    [/playmaker/, 'statArmador'],
+    [/\bmvp\b/, 'statMvp'],
+    [/assist/, 'statAssist'],
+    [/shot|chute/, 'statChute'],
+    [/goal|gol/, 'statGol'],
+  ];
+  for (const [padrao, chave] of mapa) {
+    if (padrao.test(rotulo)) return chave;
+  }
+  return '';
+}
+
+// Aviso grande que aparece por 4,5 segundos (gol, defesa, trave, demolição, fim).
+// Se a opção "avisos em todos os botões" estiver ligada, ele aparece em todos
+// os botões ao mesmo tempo; desligada, só nos botões daquele assunto.
+// O texto é montado na hora de desenhar (montarToast), no idioma escolhido.
+function mostrarAviso(aviso) {
+  aviso.quando = Date.now();
+  aviso.ate = aviso.quando + 4500;
+  dados.aviso = aviso;
+  agendarAnimacao(); // anima o título e redesenha quando o aviso expirar
+  pedirRedesenho();
 }
 
 function montarToast(t) {
-  if (t.tipo === 'gol') {
-    return { titulo: tr('toastGol'), sub: t.nome, sub2: nomeDoTime(t.time) + (t.vel ? tr('toastVel', t.vel) : ''), time: t.time };
+  switch (t.tipo) {
+    case 'gol':
+      return {
+        titulo: tr('toastGol'), sub: t.nome, time: t.time, quando: t.quando,
+        sub2: nomeDoTime(t.time) + (t.vel ? tr('toastVel', t.vel) : ''),
+        sub3: t.assist ? tr('toastAssist', t.assist) : '',
+      };
+    case 'defesa':
+      return { titulo: tr(t.epica ? 'toastDefesaEpica' : 'toastDefesa'), sub: t.nome, sub2: nomeDoTime(t.time), time: t.time, quando: t.quando };
+    case 'trave':
+      return {
+        titulo: tr('toastTrave'), sub: t.nome, time: t.time, quando: t.quando,
+        sub2: nomeDoTime(t.time) + (t.vel ? tr('toastVel', t.vel) : ''),
+      };
+    case 'demolicao':
+      return { titulo: tr('toastDemoliu'), sub: t.nome, sub2: t.vitima ? '→ ' + t.vitima : nomeDoTime(t.time), time: t.time, quando: t.quando };
+    case 'demolido':
+      return { titulo: tr('toastDemolido'), sub: tr('demolidoPor', t.nome), sub2: nomeDoTime(t.time), time: t.time, quando: t.quando };
+    case 'fim': {
+      const temVencedor = t.time === 0 || t.time === 1;
+      return { titulo: tr('toastFim'), sub: temVencedor ? tr('toastVitoria', nomeDoVencedor(t.time)) : nomeDoVencedor(t.time), sub2: '', time: t.time, quando: t.quando };
+    }
+    default:
+      return t;
   }
-  if (t.tipo === 'fim') {
-    const temVencedor = t.time === 0 || t.time === 1;
-    return { titulo: tr('toastFim'), sub: temVencedor ? tr('toastVitoria', nomeDoVencedor(t.time)) : nomeDoVencedor(t.time), sub2: '', time: t.time };
-  }
-  return t; // já está pronto (usado pelo aviso de defesa)
 }
 
+function avisoAtivo() {
+  return dados.aviso && Date.now() < dados.aviso.ate ? dados.aviso : null;
+}
+
+// Compatibilidade: avisos de gol/fim para os botões de placar
 function toastAtivo() {
-  return dados.toast && Date.now() < dados.toast.ate ? dados.toast : null;
+  const aviso = avisoAtivo();
+  return aviso && (aviso.tipo === 'gol' || aviso.tipo === 'fim') ? aviso : null;
+}
+
+// Animação dos efeitos (título do aviso, contagem, placar pulando):
+// redesenha ~8x por segundo só enquanto algum efeito estiver ativo.
+let timerAnimacao = null;
+function agendarAnimacao() {
+  if (timerAnimacao) return;
+  timerAnimacao = setInterval(() => {
+    const agora = Date.now();
+    const ativo = avisoAtivo()
+      || (dados.contagem && agora < dados.contagem.ate)
+      || agora < dados.vaiAte
+      || (dados.placarPop && agora - dados.placarPop.em < 700);
+    redesenharTudo();
+    if (!ativo) {
+      clearInterval(timerAnimacao);
+      timerAnimacao = null;
+      redesenharTudo(); // desenho final, já sem o efeito
+    }
+  }, 120);
+}
+
+// ---------------------------------------------------------------------
+// CORES REAIS DAS EQUIPES
+// O jogo envia ColorPrimary e ColorSecondary de cada equipe no
+// UpdateState (ex.: uma equipe vermelha = B20000 / FF9F00). Usamos essas cores em
+// todos os botões; azul/laranja ficam só como reserva, para quando o
+// jogo ainda não mandou os dados da partida.
+// ---------------------------------------------------------------------
+function hexParaRgb(hex) {
+  const limpo = String(hex || '').trim().replace(/^#/, '');
+  if (!/^[0-9a-f]{6}$/i.test(limpo)) return null;
+  return {
+    r: parseInt(limpo.slice(0, 2), 16),
+    g: parseInt(limpo.slice(2, 4), 16),
+    b: parseInt(limpo.slice(4, 6), 16),
+  };
+}
+
+function rgbParaHex(rgb) {
+  const parte = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+  return '#' + parte(rgb.r) + parte(rgb.g) + parte(rgb.b);
+}
+
+// Mistura duas cores: peso 0 = só a primeira, peso 1 = só a segunda
+function misturarCores(hexA, hexB, peso) {
+  const a = hexParaRgb(hexA);
+  const b = hexParaRgb(hexB);
+  if (!a) return hexB;
+  if (!b) return hexA;
+  return rgbParaHex({
+    r: a.r + (b.r - a.r) * peso,
+    g: a.g + (b.g - a.g) * peso,
+    b: a.b + (b.b - a.b) * peso,
+  });
+}
+
+function rgbaDe(hex, alfa) {
+  const rgb = hexParaRgb(hex);
+  if (!rgb) return 'rgba(148, 163, 184, ' + alfa + ')';
+  return 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + alfa + ')';
+}
+
+// Clareia a cor até ela aparecer bem no fundo escuro do botão, sem lavar
+// a cor: sobe a luminosidade (HSL) mantendo o tom e a saturação.
+// Um vermelho escuro tipo B20000 vira um vermelho vivo; cor que já é
+// clara o bastante fica como o jogo mandou.
+function clarearParaFundoEscuro(hex) {
+  const rgb = hexParaRgb(hex);
+  if (!rgb) return hex;
+  const r = rgb.r / 255;
+  const g = rgb.g / 255;
+  const b = rgb.b / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  let luminosidade = (max + min) / 2;
+  if (luminosidade >= 0.55) return hex;
+
+  const delta = max - min;
+  let tom = 0;
+  if (delta !== 0) {
+    if (max === r) tom = ((g - b) / delta) % 6;
+    else if (max === g) tom = (b - r) / delta + 2;
+    else tom = (r - g) / delta + 4;
+    tom *= 60;
+    if (tom < 0) tom += 360;
+  }
+  const saturacao = delta === 0 ? 0 : delta / (1 - Math.abs(2 * luminosidade - 1));
+  luminosidade = 0.55;
+
+  const c = (1 - Math.abs(2 * luminosidade - 1)) * saturacao;
+  const x = c * (1 - Math.abs(((tom / 60) % 2) - 1));
+  const m = luminosidade - c / 2;
+  let partes;
+  if (tom < 60) partes = [c, x, 0];
+  else if (tom < 120) partes = [x, c, 0];
+  else if (tom < 180) partes = [0, c, x];
+  else if (tom < 240) partes = [0, x, c];
+  else if (tom < 300) partes = [x, 0, c];
+  else partes = [c, 0, x];
+  return rgbParaHex({
+    r: (partes[0] + m) * 255,
+    g: (partes[1] + m) * 255,
+    b: (partes[2] + m) * 255,
+  });
+}
+
+function equipeDaPartida(numeroDoTime) {
+  return dados.times.find((t) => t.TeamNum === numeroDoTime) || dados.times[numeroDoTime] || null;
+}
+
+// Todas as variações da cor de uma equipe, prontas para desenhar
+function coresDaEquipe(numeroDoTime) {
+  const reserva = numeroDoTime === 1
+    ? { primaria: COR.laranjaForte, secundaria: COR.laranja }
+    : { primaria: COR.azulForte, secundaria: COR.azul };
+  const equipe = equipeDaPartida(numeroDoTime);
+  const primariaBruta = equipe && hexParaRgb(equipe.ColorPrimary) ? '#' + String(equipe.ColorPrimary).replace(/^#/, '') : reserva.primaria;
+  const secundariaBruta = equipe && hexParaRgb(equipe.ColorSecondary) ? '#' + String(equipe.ColorSecondary).replace(/^#/, '') : reserva.secundaria;
+  const principal = clarearParaFundoEscuro(primariaBruta);
+  return {
+    primaria: primariaBruta,                                  // cor original enviada pelo jogo
+    secundaria: clarearParaFundoEscuro(secundariaBruta),      // cor de apoio (detalhes)
+    principal,                                                // cor principal já clareada p/ texto/números
+    brilho: rgbaDe(principal, 0.70),                          // sombra/brilho dos números
+    borda: rgbaDe(principal, 0.50),                           // borda dos painéis
+    brilhoPainel: rgbaDe(primariaBruta, 0.35),                // brilho atrás dos painéis
+    fundoBrilho: rgbaDe(primariaBruta, 0.30),                 // brilho do fundo do botão
+    fundoAviso: misturarCores(primariaBruta, '#000000', 0.78), // fundo escuro do aviso de gol/defesa
+  };
 }
 
 function corDoTime(numeroDoTime) {
-  if (numeroDoTime === 0) return COR.azul;
-  if (numeroDoTime === 1) return COR.laranja;
+  if (numeroDoTime === 0 || numeroDoTime === 1) return coresDaEquipe(numeroDoTime).principal;
   return COR.cinzaClaro;
 }
 
 function nomeDoTime(numeroDoTime) {
-  if (numeroDoTime === 0) return tr('timeAzul');
-  if (numeroDoTime === 1) return tr('timeLaranja');
+  if (numeroDoTime === 0 || numeroDoTime === 1) return nomeOriginalDaEquipe(numeroDoTime);
   return tr('umTime');
 }
 
@@ -624,7 +975,7 @@ function registrarDefesa(nome, numeroDoTime, epica, origem) {
     entrada.origens[origem] = true;
     if (epica && !entrada.epica) {
       entrada.epica = true; // o evento sabe se foi defesa épica
-      if (dados.defesaToast && dados.defesaToast.entrada === entrada) dados.defesaToast.epica = true;
+      if (dados.aviso && dados.aviso.entrada === entrada) dados.aviso.epica = true;
     }
     return;
   }
@@ -634,10 +985,9 @@ function registrarDefesa(nome, numeroDoTime, epica, origem) {
   dados.ultimaDefesa = entrada;
   dados.historicoDefesas.unshift(entrada);
   dados.historicoDefesas = dados.historicoDefesas.slice(0, 50);
-  adicionarEvento((epica ? 'Defesa épica: ' : 'Defesa: ') + nome, corDoTime(numeroDoTime), 'defesa', { nome, epica: !!epica });
+  adicionarEvento((epica ? 'Defesa épica: ' : 'Defesa: ') + nome, corDoTime(numeroDoTime), 'defesa', { nome, epica: !!epica, time: numeroDoTime });
   if (!dados.replay) {
-    dados.defesaToast = { nome, time: numeroDoTime, epica: !!epica, ate: agora + 4500, entrada };
-    setTimeout(pedirRedesenho, 4700); // redesenha quando o aviso expirar
+    mostrarAviso({ tipo: 'defesa', nome, time: numeroDoTime, epica: !!epica, entrada });
   }
 }
 
@@ -660,7 +1010,6 @@ function detectarDefesas() {
 function resetarDefesas() {
   dados.savesPorJogador = {};
   dados.ultimaDefesa = null;
-  dados.defesaToast = null;
   dados.historicoDefesas = [];
   for (const contexto in ACTIONS) ACTIONS[contexto].pagina = 0; // botões Defesas voltam ao resumo
 }
@@ -672,7 +1021,8 @@ function totalPaginasDefesas() {
 }
 
 function defesaToastAtivo() {
-  return dados.defesaToast && Date.now() < dados.defesaToast.ate ? dados.defesaToast : null;
+  const aviso = avisoAtivo();
+  return aviso && aviso.tipo === 'defesa' ? aviso : null;
 }
 
 // Total de defesas de um time (soma do "Saves" dos jogadores dele)
@@ -691,11 +1041,21 @@ function placarDoTime(numeroDoTime) {
 // Nome do time. Os nomes padrão do jogo (Azul/Blue, Laranja/Orange) saem no idioma escolhido;
 // um nome personalizado (por exemplo de torneio) é mantido como o jogo mandou.
 function nomeDoTimeNaPartida(numeroDoTime) {
-  const t = dados.times.find((x) => x.TeamNum === numeroDoTime) || dados.times[numeroDoTime];
+  const t = equipeDaPartida(numeroDoTime);
   const bruto = String((t && t.Name) || '');
   const padrao = numeroDoTime === 0 ? /^(azul|blue)$/i : /^(laranja|orange)$/i;
   if (!bruto || padrao.test(bruto)) return tr(numeroDoTime === 0 ? 'azul' : 'laranja');
   return bruto.toUpperCase();
+}
+
+// Nome da equipe do jeito que o jogo mandou (para frases, ex.: "Vitória do <equipe>");
+// equipe padrão vira "Time Azul" / "Time Laranja" no idioma escolhido
+function nomeOriginalDaEquipe(numeroDoTime) {
+  const t = equipeDaPartida(numeroDoTime);
+  const bruto = String((t && t.Name) || '').trim();
+  const padrao = numeroDoTime === 0 ? /^(azul|blue)$/i : /^(laranja|orange)$/i;
+  if (!bruto || padrao.test(bruto)) return tr(numeroDoTime === 0 ? 'timeAzul' : 'timeLaranja');
+  return bruto;
 }
 
 // Descobre quem é "você" na lista de jogadores:
@@ -716,6 +1076,83 @@ function meuJogador() {
   const humanos = lista.filter((p) => !(p.PrimaryId && String(p.PrimaryId).startsWith('Unknown|')));
   if (humanos.length === 1) return humanos[0];
   return null;
+}
+
+// ---------------------------------------------------------------------
+// POSSE DE BOLA, MEU CARRO E SESSÃO
+// ---------------------------------------------------------------------
+
+// Posse = tempo em que o último toque na bola foi de cada equipe.
+// Não conta durante replay, contagem do kickoff nem depois do fim.
+function atualizarPosse() {
+  const agora = Date.now();
+  const time = dados.bolaTime;
+  const contando = !dados.replay && !dados.temVencedor && !dados.contagem
+    && (time === 0 || time === 1);
+  if (contando && dados.posseUltimoEm > 0 && (dados.posseUltimoTime === 0 || dados.posseUltimoTime === 1)) {
+    // dt limitado a 1s: pausa/menu não vira posse de ninguém
+    const dt = Math.min((agora - dados.posseUltimoEm) / 1000, 1);
+    if (dt > 0) {
+      dados.posseTempo[dados.posseUltimoTime] += dt;
+      dados.posseAmostras.push({ em: agora, time: dados.posseUltimoTime, dt });
+    }
+  }
+  // Guarda só os últimos 70 segundos de amostras (para o modo "último minuto")
+  while (dados.posseAmostras.length && agora - dados.posseAmostras[0].em > 70000) dados.posseAmostras.shift();
+  dados.posseUltimoEm = contando ? agora : 0;
+  dados.posseUltimoTime = contando ? time : null;
+}
+
+// Porcentagens de posse [equipe0, equipe1]; modo 'minuto' = só o último minuto
+function possePercentuais(modo) {
+  let tempos = dados.posseTempo;
+  if (modo === 'minuto') {
+    tempos = [0, 0];
+    const limite = Date.now() - 60000;
+    for (const a of dados.posseAmostras) {
+      if (a.em >= limite) tempos[a.time] += a.dt;
+    }
+  }
+  const total = tempos[0] + tempos[1];
+  if (total < 1) return null; // ainda sem dados suficientes
+  const p0 = Math.round((tempos[0] / total) * 100);
+  return [p0, 100 - p0];
+}
+
+// Velocidade máxima do meu carro e estado de demolido (para o botão Meu Carro)
+function atualizarMeuCarro() {
+  const eu = meuJogador();
+  if (!eu) return;
+  if (typeof eu.Speed === 'number' && eu.Speed > dados.carroMax) dados.carroMax = eu.Speed;
+  if (eu.bDemolished) {
+    if (!dados.euDemolidoDesde) {
+      dados.euDemolidoDesde = Date.now();
+      dados.euDemolidoPor = eu.Attacker && eu.Attacker.Name ? eu.Attacker.Name : '';
+    }
+  } else {
+    dados.euDemolidoDesde = 0;
+    dados.euDemolidoPor = '';
+  }
+}
+
+// Soma a partida que acabou no resumo da sessão (uma vez por partida)
+function registrarSessao(venceu) {
+  const eu = meuJogador();
+  if (!eu) return; // espectador: não entra no resumo pessoal
+  const id = dados.partidaId || 'sem-id';
+  if (dados.sessao.ultimaContada === id) return;
+  dados.sessao.ultimaContada = id;
+  const s = dados.sessao;
+  s.partidas++;
+  if (venceu === eu.TeamNum) s.vitorias++;
+  else if (venceu === 0 || venceu === 1) s.derrotas++;
+  s.pontos += Number(eu.Score) || 0;
+  s.gols += Number(eu.Goals) || 0;
+  s.assist += Number(eu.Assists) || 0;
+  s.defesas += Number(eu.Saves) || 0;
+  s.chutes += Number(eu.Shots) || 0;
+  s.toques += Number(eu.Touches) || 0;
+  s.demos += Number(eu.Demos) || 0;
 }
 
 // ---------------------------------------------------------------------
@@ -754,7 +1191,9 @@ function painel(ctx, x, y, w, h, op = {}) {
   }
 }
 
-// Escreve texto; diminui a fonte sozinho se não couber na largura
+// Escreve texto; diminui a fonte sozinho se não couber na largura.
+// Com op.reticencias, se mesmo na fonte mínima não couber (nome de equipe
+// muito grande), corta o final e termina com "..." dentro do limite.
 function texto(ctx, str, x, y, op = {}) {
   str = String(str);
   const fonte = op.fonte || FONTE_TEXTO;
@@ -769,6 +1208,13 @@ function texto(ctx, str, x, y, op = {}) {
   while (t > 7 && ctx.measureText(str).width > largura) {
     t--;
     ctx.font = peso + ' ' + t + 'px ' + fonte;
+  }
+  if (op.reticencias && ctx.measureText(str).width > largura) {
+    let cortado = str;
+    while (cortado.length > 1 && ctx.measureText(cortado + '...').width > largura) {
+      cortado = cortado.slice(0, -1);
+    }
+    str = cortado.trimEnd() + '...';
   }
   ctx.fillStyle = op.cor || COR.branco;
   ctx.textAlign = op.alinhar || 'center';
@@ -805,20 +1251,22 @@ function nomeDaArena() {
   return dados.arena ? String(dados.arena).replace(/_p$/i, '').replace(/_/g, ' ') : tr('arena');
 }
 
-// Fundo escuro com os dois brilhos (azul à esquerda, laranja à direita)
+// Fundo escuro com os dois brilhos: cor da equipe 0 à esquerda, da equipe 1 à direita
 function fundoBase(ctx) {
   ctx.fillStyle = COR.fundo;
   ctx.fillRect(0, 0, TAMANHO, TAMANHO);
 
+  const esquerda = coresDaEquipe(0);
   let g = ctx.createRadialGradient(16, 22, 0, 16, 22, 96);
-  g.addColorStop(0, 'rgba(14, 165, 233, 0.30)');
-  g.addColorStop(1, 'rgba(14, 165, 233, 0)');
+  g.addColorStop(0, esquerda.fundoBrilho);
+  g.addColorStop(1, rgbaDe(esquerda.primaria, 0));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, TAMANHO, TAMANHO);
 
+  const direita = coresDaEquipe(1);
   g = ctx.createRadialGradient(TAMANHO - 16, 22, 0, TAMANHO - 16, 22, 96);
-  g.addColorStop(0, 'rgba(249, 115, 22, 0.30)');
-  g.addColorStop(1, 'rgba(249, 115, 22, 0)');
+  g.addColorStop(0, direita.fundoBrilho);
+  g.addColorStop(1, rgbaDe(direita.primaria, 0));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, TAMANHO, TAMANHO);
 }
@@ -853,42 +1301,51 @@ function cabecalho(ctx, titulo, op = {}) {
   }
   texto(ctx, titulo, x, 14, {
     fonte: FONTE_DISPLAY, peso: 600, tamanho: 11, cor: op.cor || COR.cinza,
-    alinhar: 'left', espaco: 1.5, largura: op.ponto ? 92 : 108,
+    alinhar: 'left', espaco: 1.5, largura: op.ponto ? 92 : 108, reticencias: true,
   });
   indicadorConexao(ctx);
 }
 
-// ----- Tela de espera (sem conexão ou sem partida) -----
+// ----- Tela de espera (jogo fechado ou aguardando partida) -----
+// Jogo fechado: DESCONECTADO em vermelho, bem destacado.
+// Jogo aberto sem partida: CONECTADO em verde e AGUARDANDO PARTIDA em amarelo.
 function desenharEspera(ctx, titulo) {
   fundoBase(ctx);
   cabecalho(ctx, titulo);
 
-  const mini = { tamanho: 9, cor: COR.cinzaClaro, peso: 500, largura: 132 };
-
   if (!dados.conectado) {
-    texto(ctx, tr('desconectado'), 72, 44, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 17, cor: COR.rosa, espaco: 1, brilho: 'rgba(244,63,94,0.5)' });
-    texto(ctx, tr('abraJogo'), 72, 68, { tamanho: 12, cor: COR.cinzaClaro });
-    texto(ctx, dados.urlAtual, 72, 88, { tamanho: 10, cor: COR.cinzaEscuro, peso: 500 });
-    texto(ctx, tr('statsDesconexao', dados.aberturas, dados.fechamentos, dados.ultimoCodigo), 72, 108, mini);
-    texto(ctx, tr('quadrosRecebidos', dados.quadros), 72, 121, mini);
-    if (dados.erro) texto(ctx, tr('erroPrefixo', dados.erro), 72, 134, { tamanho: 8, cor: COR.rosa, peso: 500, largura: 132 });
+    painel(ctx, 10, 28, 124, 58, {
+      fundo: 'rgba(2, 6, 23, 0.92)', raio: 14,
+      borda: rgbaDe(COR.rosaForte, 0.75), larguraBorda: 2.5,
+      brilho: rgbaDe(COR.rosaForte, 0.45),
+    });
+    texto(ctx, tr('desconectado'), 72, 58, {
+      fonte: FONTE_DISPLAY, peso: 700, tamanho: 19, espaco: 1,
+      cor: COR.rosaForte, brilho: rgbaDe(COR.rosaForte, 0.8), blur: 14, largura: 116,
+    });
+    texto(ctx, tr('abraJogo'), 72, 106, {
+      fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, cor: COR.cinzaClaro, espaco: 1, largura: 128,
+    });
+    texto(ctx, dados.urlAtual, 72, 126, { tamanho: 9, cor: COR.cinza, peso: 500, largura: 128 });
+    if (dados.erro) {
+      texto(ctx, tr('erroPrefixo', dados.erro), 72, 139, { tamanho: 8, cor: COR.rosa, peso: 500, largura: 132 });
+    }
   } else {
-    texto(ctx, tr('conectado'), 72, 31, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 14, cor: COR.verde, espaco: 1, brilho: 'rgba(52,211,153,0.5)' });
-    texto(ctx, tr('aguardando'), 72, 47, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 13, cor: COR.ambar, espaco: 0.5, largura: 132 });
-    texto(ctx, tr('quadrosPacotes', dados.quadros, dados.pacotes), 72, 63, mini);
-    texto(ctx, tr('abriuFechou', dados.aberturas, dados.fechamentos, dados.reinicios), 72, 75, mini);
-    texto(ctx, tr('tipoTam', dados.tipoDado, dados.ultimoTam), 72, 87, mini);
-    // Começo da última mensagem, em 3 linhas
-    const bruto = dados.ultimoBruto || tr('semMensagens');
-    for (let i = 0; i < 3; i++) {
-      const linha = bruto.slice(i * 26, (i + 1) * 26);
-      if (linha) texto(ctx, linha, 6, 100 + i * 10, { tamanho: 8, cor: COR.cinza, peso: 500, alinhar: 'left', largura: 134 });
-    }
-    const problema = dados.erroParse ? tr('parseErro', dados.erroParse) : dados.erro ? tr('erroPrefixo', dados.erro) : '';
-    for (let i = 0; i < 2; i++) {
-      const linha = problema.slice(i * 34, (i + 1) * 34);
-      if (linha) texto(ctx, linha, 6, 130 + i * 9, { tamanho: 8, cor: COR.rosa, peso: 500, alinhar: 'left', largura: 134 });
-    }
+    painel(ctx, 10, 28, 124, 58, {
+      fundo: 'rgba(2, 6, 23, 0.92)', raio: 14,
+      borda: rgbaDe(COR.verde, 0.65), larguraBorda: 2.5,
+      brilho: rgbaDe(COR.verde, 0.4),
+    });
+    texto(ctx, tr('conectado'), 72, 58, {
+      fonte: FONTE_DISPLAY, peso: 700, tamanho: 22, espaco: 1,
+      cor: COR.verde, brilho: rgbaDe(COR.verde, 0.8), blur: 14, largura: 116,
+    });
+    texto(ctx, tr('aguardando'), 72, 106, {
+      fonte: FONTE_DISPLAY, peso: 700, tamanho: 12, espaco: 1,
+      cor: COR.ambar, brilho: rgbaDe(COR.ambar, 0.6), blur: 10, largura: 128,
+    });
+    texto(ctx, tr('quadrosPacotes', dados.quadros, dados.pacotes), 72, 128,
+      { tamanho: 9, cor: COR.cinza, peso: 500, largura: 128 });
   }
 }
 
@@ -914,41 +1371,98 @@ function desenharSemJogador(ctx, titulo) {
   texto(ctx, tr('semJog3'), 72, 114, { tamanho: 11, cor: COR.cinzaClaro });
 }
 
-// ----- Aviso grande de GOL / FIM DE PARTIDA -----
+// ----- Aviso grande (GOL / DEFESA / TRAVE / DEMOLIÇÃO / FIM) -----
+// Com o título "pulando" ao aparecer.
 function desenharToast(ctx, t) {
   t = montarToast(t); // escreve os textos no idioma escolhido
-  const azul = t.time === 0;
-  const cor = azul ? COR.azul : COR.laranja;
-  ctx.fillStyle = azul ? '#082f49' : '#431407';
+  const cores = (t.time === 0 || t.time === 1) ? coresDaEquipe(t.time) : null;
+  const cor = cores ? cores.principal : COR.ambar;
+  ctx.fillStyle = cores ? cores.fundoAviso : '#2a1a05';
   ctx.fillRect(0, 0, TAMANHO, TAMANHO);
   painel(ctx, 5, 5, TAMANHO - 10, TAMANHO - 10, {
     raio: 16, fundo: 'rgba(15, 23, 42, 0.55)', borda: cor, larguraBorda: 3, brilho: cor,
   });
-  texto(ctx, t.titulo, 72, 52, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 38, cor: COR.branco, espaco: 1, brilho: cor, blur: 16, largura: 120 });
-  texto(ctx, cortar(t.sub, 16), 72, 88, { tamanho: 16, peso: 600, cor: COR.branco, largura: 120 });
-  if (t.sub2) texto(ctx, t.sub2, 72, 112, { tamanho: 11, cor: COR.cinzaClaro, peso: 500, largura: 120 });
+  // Título maior no instante em que o aviso aparece, assentando em seguida
+  const decorrido = t.quando ? Date.now() - t.quando : 9999;
+  const escala = 1 + 0.22 * Math.exp(-decorrido / 160);
+  texto(ctx, t.titulo, 72, 50, { fonte: FONTE_DISPLAY, peso: 700, tamanho: Math.round(36 * escala), cor: COR.branco, espaco: 1, brilho: cor, blur: 16, largura: 122 });
+  texto(ctx, cortar(t.sub, 16), 72, t.sub3 ? 82 : 88, { tamanho: 16, peso: 600, cor: COR.branco, largura: 120 });
+  if (t.sub2) texto(ctx, t.sub2, 72, t.sub3 ? 102 : 112, { tamanho: 11, cor: COR.cinzaClaro, peso: 500, largura: 120, reticencias: true });
+  if (t.sub3) texto(ctx, t.sub3, 72, 120, { tamanho: 10, cor: COR.cinzaClaro, peso: 500, largura: 120, reticencias: true });
+}
+
+// ----- Contagem do kickoff (3-2-1) e o "VAI!" — só no botão Tempo -----
+// Mesmo padrão visual do botão Tempo: fundo com o brilho das equipes, cabeçalho,
+// painel de vidro escuro com o número grande e o status embaixo.
+function desenharContagem(ctx) {
+  const agora = Date.now();
+  const vai = agora < dados.vaiAte;
+  const restante = dados.contagem ? Math.max(1, Math.min(3, Math.ceil((dados.contagem.ate - agora) / 1000))) : 0;
+  const corDestaque = vai ? COR.verde : COR.ambar;
+  const pulso = 0.5 + 0.5 * Math.sin(agora / 180);
+
+  fundoBase(ctx);
+  cabecalho(ctx, tr('tTempo'), { cor: corDestaque });
+
+  painel(ctx, 10, 28, 124, 58, {
+    fundo: 'rgba(2, 6, 23, 0.92)', raio: 14,
+    borda: rgbaDe(corDestaque, 0.45 + 0.45 * pulso), larguraBorda: 2.5,
+    brilho: rgbaDe(corDestaque, 0.55 * pulso),
+  });
+
+  if (vai) {
+    texto(ctx, tr('contagemVai'), 72, 58, {
+      fonte: FONTE_DISPLAY, peso: 700, tamanho: 44, espaco: 1,
+      cor: COR.verde, brilho: rgbaDe(COR.verde, 0.8), blur: 14, largura: 112,
+    });
+  } else {
+    // Número pulsa a cada segundo da contagem
+    const dentroDoSegundo = ((dados.contagem.ate - agora) % 1000) / 1000;
+    const escala = 1 + 0.16 * dentroDoSegundo;
+    texto(ctx, restante, 72, 58, {
+      fonte: FONTE_DISPLAY, peso: 700, tamanho: Math.round(46 * escala), espaco: 1,
+      cor: COR.branco, brilho: rgbaDe(COR.ambar, 0.75), blur: 14, largura: 112,
+    });
+  }
+
+  texto(ctx, vai ? tr('contagemKickoff') : tr('contagemPrepara'), 72, 102, {
+    fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, cor: corDestaque, espaco: 1.5, largura: 128,
+  });
+
+  // Bolinhas 3-2-1: acendem conforme a contagem anda (todas verdes no VAI!)
+  for (let i = 0; i < 3; i++) {
+    const acesa = vai || i < (4 - restante);
+    ctx.save();
+    if (acesa) { ctx.shadowColor = corDestaque; ctx.shadowBlur = 8; }
+    ctx.fillStyle = acesa ? corDestaque : 'rgba(100, 116, 139, 0.45)';
+    ctx.beginPath();
+    ctx.arc(52 + i * 20, 122, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
 }
 
 // ----- Placar de UM time só (um botão para cada número) -----
-function desenharPlacarTime(ctx, n) {
+function desenharPlacarTime(ctx, n, botao) {
   // Quando ESTE time faz gol (ou vence a partida), o botão pisca com o aviso grande
   const toast = toastAtivo();
   if (toast && toast.time === n) return desenharToast(ctx, toast);
+  const pagina = botao && botao.pagina > 0 ? Math.min(botao.pagina, totalPaginasGols()) : 0;
+  if (pagina > 0) return desenharHistoricoGols(ctx, pagina);
 
-  const azul = n === 0;
-  const cor = azul ? COR.azul : COR.laranja;
-  const brilho = azul ? 'rgba(56,189,248,0.7)' : 'rgba(251,146,60,0.7)';
+  const cores = coresDaEquipe(n);
+  const cor = cores.principal;
 
   fundoBase(ctx);
-  cabecalho(ctx, tr(azul ? 'tPlacarAzul' : 'tPlacarLaranja'), { cor });
+  cabecalho(ctx, tr('tPlacar') + ' · ' + nomeDoTimeNaPartida(n), { cor });
   painel(ctx, 8, 28, 128, 92, {
     raio: 16,
-    brilho: azul ? 'rgba(14,165,233,0.35)' : 'rgba(249,115,22,0.35)',
-    borda: azul ? 'rgba(56,189,248,0.50)' : 'rgba(251,146,60,0.50)',
+    brilho: cores.brilhoPainel,
+    borda: cores.borda,
   });
-  texto(ctx, tr('gols'), 72, 42, { fonte: FONTE_DISPLAY, tamanho: 9, cor, espaco: 2, peso: 700 });
-  texto(ctx, placarDoTime(n), 72, 78, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 64, cor, brilho, largura: 112 });
-  texto(ctx, nomeDoTimeNaPartida(n), 72, 108, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 13, largura: 112 });
+  texto(ctx, tr('gols'), 72, 42, { fonte: FONTE_DISPLAY, tamanho: 9, cor: cores.secundaria, espaco: 2, peso: 700 });
+  texto(ctx, placarDoTime(n), 72, 78, { fonte: FONTE_DISPLAY, peso: 700, tamanho: tamanhoComPop(n, 64), cor, brilho: cores.brilho, largura: 112 });
+  texto(ctx, nomeDoTimeNaPartida(n), 72, 108, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 13, largura: 112, reticencias: true });
   texto(ctx, nomeDaPlaylist(), 72, 132, { tamanho: 10, cor: COR.cinza, peso: 500, largura: 128 });
 }
 
@@ -956,11 +1470,13 @@ function desenharPlacarTime(ctx, n) {
 // IMPORTANTE: o jogo só envia o campo "Boost" do SEU carro (e de todos os carros
 // quando você está como espectador). Por isso a tela explica quando faltam dados.
 function desenharBoostTime(ctx, n) {
-  const azul = n === 0;
-  const cor = azul ? COR.azul : COR.laranja;
+  const cores = coresDaEquipe(n);
+  const cor = cores.principal;
 
   fundoBase(ctx);
-  cabecalho(ctx, tr(azul ? 'tBoostAzul' : 'tBoostLaranja'), { cor });
+  cabecalho(ctx, tr('tBoost') + ' · ' + nomeDoTimeNaPartida(n), { cor });
+  // Faixinha com a cor da equipe (a média/barras seguem âmbar/vermelho pelo nível)
+  painel(ctx, 8, 24, 128, 3, { raio: 1.5, fundo: cor, borda: null, brilho: cores.brilho });
 
   const equipe = dados.jogadores.filter((p) => p.TeamNum === n).slice(0, 4);
   const comBoost = equipe.filter((p) => typeof p.Boost === 'number');
@@ -1026,13 +1542,16 @@ function desenharDefesas(ctx, botao) {
   fundoBase(ctx);
   cabecalho(ctx, tr('tDefesas'));
 
-  painel(ctx, 7, 28, 62, 66, { brilho: 'rgba(14,165,233,0.35)', borda: 'rgba(56,189,248,0.50)' });
-  texto(ctx, tr('azul'), 38, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.azul, espaco: 1.5, peso: 700 });
-  texto(ctx, defesasDoTime(0), 38, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 36, cor: COR.azul, brilho: 'rgba(56,189,248,0.7)', largura: 54 });
+  const cores0 = coresDaEquipe(0);
+  const cores1 = coresDaEquipe(1);
 
-  painel(ctx, 75, 28, 62, 66, { brilho: 'rgba(249,115,22,0.35)', borda: 'rgba(251,146,60,0.50)' });
-  texto(ctx, tr('laranja'), 106, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.laranja, espaco: 1.5, peso: 700 });
-  texto(ctx, defesasDoTime(1), 106, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 36, cor: COR.laranja, brilho: 'rgba(251,146,60,0.7)', largura: 54 });
+  painel(ctx, 7, 28, 62, 66, { brilho: cores0.brilhoPainel, borda: cores0.borda });
+  texto(ctx, nomeDoTimeNaPartida(0), 38, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: cores0.principal, espaco: 1.5, peso: 700, largura: 54, reticencias: true });
+  texto(ctx, defesasDoTime(0), 38, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 36, cor: cores0.principal, brilho: cores0.brilho, largura: 54 });
+
+  painel(ctx, 75, 28, 62, 66, { brilho: cores1.brilhoPainel, borda: cores1.borda });
+  texto(ctx, nomeDoTimeNaPartida(1), 106, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: cores1.principal, espaco: 1.5, peso: 700, largura: 54, reticencias: true });
+  texto(ctx, defesasDoTime(1), 106, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 36, cor: cores1.principal, brilho: cores1.brilho, largura: 54 });
 
   texto(ctx, tr('ultimaDefesa'), 72, 109, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.cinza, espaco: 1.5, peso: 600 });
   const ultima = dados.ultimaDefesa;
@@ -1069,6 +1588,229 @@ function desenharHistoricoDefesas(ctx, pagina) {
   texto(ctx, pagina + '/' + totalPaginasDefesas(), 72, 131, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 9, cor: COR.cinza, espaco: 1 });
 }
 
+// Tamanho da fonte do placar com o efeito "pulo" logo depois do gol
+function tamanhoComPop(numeroDoTime, tamanho) {
+  const pop = dados.placarPop;
+  if (!pop || pop.time !== numeroDoTime) return tamanho;
+  const decorrido = Date.now() - pop.em;
+  if (decorrido < 0 || decorrido > 700) return tamanho;
+  return Math.round(tamanho * (1 + 0.28 * Math.exp(-decorrido / 180)));
+}
+
+// ----- Histórico de gols (aparece ao apertar um botão de placar) -----
+const GOLS_POR_PAGINA = 4;
+function totalPaginasGols() {
+  return Math.max(1, Math.ceil(dados.historicoGols.length / GOLS_POR_PAGINA));
+}
+
+function desenharHistoricoGols(ctx, pagina) {
+  fundoBase(ctx);
+  cabecalho(ctx, tr('tHistGols'), { cor: COR.ambar });
+
+  const lista = dados.historicoGols.slice((pagina - 1) * GOLS_POR_PAGINA, pagina * GOLS_POR_PAGINA);
+  if (lista.length === 0) {
+    texto(ctx, tr('semGols1'), 72, 62, { tamanho: 13, cor: COR.cinzaClaro, peso: 600 });
+    texto(ctx, tr('semGols2'), 72, 82, { tamanho: 13, cor: COR.cinzaClaro, peso: 600 });
+  }
+
+  lista.forEach((g, i) => {
+    const y = 38 + i * 24;
+    painel(ctx, 6, y - 11, 132, 22, { raio: 6, fundo: 'rgba(2, 6, 23, 0.55)', borda: null });
+    ctx.fillStyle = corDoTime(g.time);
+    caminhoArredondado(ctx, 8, y - 8, 3, 16, 1.5);
+    ctx.fill();
+    texto(ctx, cortar(g.nome, 15), 16, y - 2, { tamanho: 11, cor: COR.branco, alinhar: 'left', largura: 82, peso: 600 });
+    const detalhe = [g.assist ? tr('toastAssist', g.assist) : '', g.vel ? g.vel + ' km/h' : ''].filter(Boolean).join(' · ');
+    if (detalhe) texto(ctx, detalhe, 16, y + 8, { tamanho: 8, cor: COR.cinza, alinhar: 'left', largura: 96, peso: 500, reticencias: true });
+    texto(ctx, g.relogio, 135, y - 2, { tamanho: 9, cor: COR.cinzaEscuro, alinhar: 'right', peso: 500, largura: 32 });
+  });
+
+  texto(ctx, pagina + '/' + totalPaginasGols(), 72, 134, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 9, cor: COR.cinza, espaco: 1 });
+}
+
+// ----- Posse de bola (apertar alterna partida inteira / último minuto) -----
+function desenharPosse(ctx, botao) {
+  fundoBase(ctx);
+  cabecalho(ctx, tr('tPosse'));
+  const modo = botao && botao.modoPosse === 'minuto' ? 'minuto' : 'partida';
+  const pct = possePercentuais(modo);
+  const cores0 = coresDaEquipe(0);
+  const cores1 = coresDaEquipe(1);
+
+  texto(ctx, nomeDoTimeNaPartida(0), 38, 38, { fonte: FONTE_DISPLAY, tamanho: 9, cor: cores0.principal, espaco: 1, peso: 700, largura: 58, reticencias: true });
+  texto(ctx, nomeDoTimeNaPartida(1), 106, 38, { fonte: FONTE_DISPLAY, tamanho: 9, cor: cores1.principal, espaco: 1, peso: 700, largura: 58, reticencias: true });
+
+  if (!pct) {
+    texto(ctx, '--%', 38, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 30, cor: COR.cinzaEscuro, largura: 60 });
+    texto(ctx, '--%', 106, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 30, cor: COR.cinzaEscuro, largura: 60 });
+    texto(ctx, tr('posseSemDados'), 72, 96, { tamanho: 10, cor: COR.cinza, peso: 500 });
+  } else {
+    texto(ctx, pct[0] + '%', 38, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 32, cor: cores0.principal, brilho: cores0.brilho, largura: 62 });
+    texto(ctx, pct[1] + '%', 106, 66, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 32, cor: cores1.principal, brilho: cores1.brilho, largura: 62 });
+    // Barra dividida nas cores das equipes
+    painel(ctx, 10, 86, 124, 14, { raio: 7, fundo: '#1e293b', borda: null });
+    const largura0 = 124 * pct[0] / 100;
+    if (largura0 > 0) {
+      ctx.save();
+      ctx.shadowColor = cores0.principal;
+      ctx.shadowBlur = 7;
+      caminhoArredondado(ctx, 10, 86, Math.max(largura0, 6), 14, 7);
+      ctx.fillStyle = cores0.principal;
+      ctx.fill();
+      ctx.restore();
+    }
+    if (pct[1] > 0) {
+      ctx.save();
+      ctx.shadowColor = cores1.principal;
+      ctx.shadowBlur = 7;
+      caminhoArredondado(ctx, 10 + largura0, 86, Math.max(124 - largura0, 6), 14, 7);
+      ctx.fillStyle = cores1.principal;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  texto(ctx, tr(modo === 'minuto' ? 'posseMinuto' : 'possePartida'), 72, 120, {
+    fonte: FONTE_DISPLAY, peso: 700, tamanho: 10, cor: COR.ambarClaro, espaco: 1.5, largura: 128,
+  });
+}
+
+// ----- Velocidade do meu carro (apertar zera a velocidade máxima) -----
+const ESCALA_CARRO_KMH = 90;
+function desenharCarro(ctx) {
+  const avisoDemolido = avisoAtivo();
+  if (avisoDemolido && avisoDemolido.tipo === 'demolido') return desenharToast(ctx, avisoDemolido);
+  const eu = meuJogador();
+  if (!eu) return desenharSemJogador(ctx, tr('tCarro'));
+
+  const cores = coresDaEquipe(eu.TeamNum === 1 ? 1 : 0);
+  fundoBase(ctx);
+  cabecalho(ctx, tr('tCarro'), { cor: cores.principal });
+
+  if (typeof eu.Speed !== 'number') {
+    texto(ctx, '--', 72, 72, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 44, cor: COR.cinzaEscuro });
+    texto(ctx, tr('semDadosCarro'), 72, 108, { fonte: FONTE_DISPLAY, tamanho: 9, cor: COR.cinza, espaco: 1, largura: 128 });
+    return;
+  }
+
+  const v = Math.max(0, Math.round(eu.Speed));
+  const cor = eu.bSupersonic ? COR.ambarClaro : cores.principal;
+
+  // Arco do velocímetro (de 180° até 0°)
+  const proporcao = Math.min(1, v / ESCALA_CARRO_KMH);
+  ctx.save();
+  ctx.lineWidth = 9;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.arc(72, 82, 46, Math.PI, 0);
+  ctx.stroke();
+  if (proporcao > 0) {
+    ctx.strokeStyle = cor;
+    ctx.shadowColor = cor;
+    ctx.shadowBlur = eu.bSupersonic ? 16 : 8;
+    ctx.beginPath();
+    ctx.arc(72, 82, 46, Math.PI, Math.PI + Math.PI * proporcao);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  texto(ctx, v, 72, 74, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 40, cor, brilho: rgbaDe(cor, 0.6), largura: 90 });
+  texto(ctx, tr('kmh'), 72, 94, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 9, cor: COR.cinza, espaco: 2 });
+
+  if (eu.bDemolished) {
+    const restante = dados.euDemolidoDesde ? Math.max(0, 3 - (Date.now() - dados.euDemolidoDesde) / 1000) : 0;
+    texto(ctx, tr('carroDemolido'), 72, 114, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 12, cor: COR.rosaForte, espaco: 1.5 });
+    texto(ctx, restante > 0 ? tr('carroVoltando', restante.toFixed(1)) : (dados.euDemolidoPor ? tr('demolidoPor', dados.euDemolidoPor) : ''), 72, 130, { tamanho: 10, cor: COR.cinzaClaro, peso: 500, largura: 128 });
+    return;
+  }
+
+  let status = tr('carroNoChao');
+  let corStatus = COR.cinza;
+  if (eu.bSupersonic) { status = tr('supersonico'); corStatus = COR.ambarClaro; }
+  else if (eu.bOnWall) { status = tr('carroParede'); corStatus = cores.secundaria; }
+  else if (eu.bPowersliding) { status = tr('carroDrift'); corStatus = cores.secundaria; }
+  else if (eu.bOnGround === false) { status = tr('carroNoAr'); corStatus = cores.secundaria; }
+  texto(ctx, status, 72, 114, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, cor: corStatus, espaco: 1.5, largura: 128 });
+  texto(ctx, tr('carroMax', Math.round(dados.carroMax)), 72, 130, { tamanho: 10, cor: COR.ambarClaro, peso: 600 });
+}
+
+// ----- Ranking da partida (apertar pagina; você fica destacado) -----
+const RANKING_POR_PAGINA = 5;
+function desenharRanking(ctx, botao) {
+  fundoBase(ctx);
+  cabecalho(ctx, tr('tRanking'), { cor: COR.ambar });
+
+  const ordenados = dados.jogadores.slice().sort((a, b) =>
+    (Number(b.Score) || 0) - (Number(a.Score) || 0)
+    || (Number(b.Goals) || 0) - (Number(a.Goals) || 0)
+    || (Number(b.Assists) || 0) - (Number(a.Assists) || 0)
+    || (Number(b.Saves) || 0) - (Number(a.Saves) || 0));
+  if (ordenados.length === 0) {
+    texto(ctx, tr('rankingVazio'), 72, 72, { tamanho: 12, cor: COR.cinzaClaro });
+    return;
+  }
+
+  const totalPaginas = Math.max(1, Math.ceil(ordenados.length / RANKING_POR_PAGINA));
+  const pagina = botao ? Math.min(Math.max(botao.pagina || 0, 0), totalPaginas - 1) : 0;
+  const eu = meuJogador();
+  const lista = ordenados.slice(pagina * RANKING_POR_PAGINA, (pagina + 1) * RANKING_POR_PAGINA);
+
+  lista.forEach((p, i) => {
+    const posicao = pagina * RANKING_POR_PAGINA + i;
+    const y = 38 + i * 19;
+    const souEu = eu && p.Name === eu.Name;
+    painel(ctx, 6, y - 9, 132, 17, {
+      raio: 6, fundo: souEu ? 'rgba(245,158,11,0.16)' : 'rgba(2, 6, 23, 0.55)',
+      borda: souEu ? 'rgba(245,158,11,0.55)' : null, larguraBorda: 1,
+    });
+    ctx.fillStyle = corDoTime(p.TeamNum);
+    caminhoArredondado(ctx, 8, y - 6, 3, 12, 1.5);
+    ctx.fill();
+    texto(ctx, (posicao === 0 ? '★' : String(posicao + 1)), 20, y, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 10, cor: posicao === 0 ? COR.ambarClaro : COR.cinza });
+    texto(ctx, cortar(p.Name, 13), 30, y, { tamanho: 11, cor: COR.branco, alinhar: 'left', largura: 66, peso: souEu ? 700 : 500 });
+    texto(ctx, (Number(p.Goals) || 0) + '/' + (Number(p.Assists) || 0) + '/' + (Number(p.Saves) || 0), 104, y, { tamanho: 9, cor: COR.cinza, alinhar: 'right', largura: 34, peso: 500 });
+    texto(ctx, Number(p.Score) || 0, 135, y, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, cor: COR.branco, alinhar: 'right', largura: 28 });
+  });
+
+  texto(ctx, (pagina + 1) + '/' + totalPaginas, 72, 134, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 9, cor: COR.cinza, espaco: 1 });
+}
+
+// ----- Resumo da sessão (apertar alterna resumo/médias; toque duplo zera) -----
+function desenharSessao(ctx, botao) {
+  fundoBase(ctx);
+  cabecalho(ctx, tr('tSessao'), { cor: COR.verde });
+  const s = dados.sessao;
+
+  if (botao && botao.feedbackAte && Date.now() < botao.feedbackAte) {
+    texto(ctx, tr('sessaoZerada'), 72, 76, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 16, cor: COR.verde, espaco: 1, largura: 128 });
+    return;
+  }
+  if (s.partidas === 0) {
+    texto(ctx, '0 - 0', 72, 64, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 40, cor: COR.cinzaEscuro, largura: 120 });
+    texto(ctx, tr('sessaoNenhuma'), 72, 96, { tamanho: 11, cor: COR.cinza, peso: 500, largura: 128 });
+    return;
+  }
+
+  const medias = botao && botao.pagina > 0;
+  texto(ctx, s.vitorias + ' - ' + s.derrotas, 72, 52, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 38, cor: COR.branco, largura: 124 });
+  texto(ctx, tr('sessaoVitorias') + ' · ' + tr('sessaoDerrotas'), 72, 72, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 8, cor: COR.cinza, espaco: 1, largura: 128 });
+  texto(ctx, tr('sessaoPartidas', s.partidas), 72, 86, { tamanho: 10, cor: COR.cinzaClaro, peso: 500 });
+
+  const valor = (n) => medias ? (n / s.partidas).toFixed(1) : n;
+  const itens = [
+    [tr('lblGol'), valor(s.gols)], [tr('lblAss'), valor(s.assist)], [tr('lblDef'), valor(s.defesas)],
+  ];
+  itens.forEach((item, i) => {
+    const x = 10 + i * 43;
+    const y = 96;
+    painel(ctx, x, y, 38, 29, { raio: 7, fundo: 'rgba(2, 6, 23, 0.70)', borda: 'rgba(255,255,255,0.07)', larguraBorda: 1 });
+    texto(ctx, item[1], x + 19, y + 11, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 14, largura: 34 });
+    texto(ctx, item[0], x + 19, y + 23, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 7.5, cor: COR.cinza, espaco: 1 });
+  });
+  texto(ctx, medias ? tr('sessaoMedias') : tr('sessaoResumo'), 72, 136, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 8, cor: COR.cinza, espaco: 1, largura: 128 });
+}
+
 // ----- Botões de UMA estatística sua: pontos, gols, assistências, chutes, defesas, toques, demolições -----
 // Mostra o número do seu jogador em destaque, o total da sua equipe e a sua posição entre
 // todos os jogadores da partida (★ LÍDER quando ninguém tem mais que você).
@@ -1084,11 +1826,15 @@ const STATS_INDIVIDUAIS = {
 };
 
 function desenharStat(ctx, def) {
+  if (def.campo === 'Demos') {
+    const avisoDemo = avisoAtivo();
+    if (avisoDemo && (avisoDemo.tipo === 'demolicao' || avisoDemo.tipo === 'demolido')) return desenharToast(ctx, avisoDemo);
+  }
   const eu = meuJogador();
   if (!eu) return desenharSemJogador(ctx, tr(def.titulo));
 
-  const azul = eu.TeamNum !== 1;
-  const cor = azul ? COR.azul : COR.laranja;
+  const cores = coresDaEquipe(eu.TeamNum === 1 ? 1 : 0);
+  const cor = cores.principal;
   const valorDe = (p) => Number(p[def.campo]) || 0;
   const valor = valorDe(eu);
   const totalEquipe = dados.jogadores.filter((p) => p.TeamNum === eu.TeamNum).reduce((soma, p) => soma + valorDe(p), 0);
@@ -1099,13 +1845,13 @@ function desenharStat(ctx, def) {
   cabecalho(ctx, tr(def.titulo), { cor });
   painel(ctx, 8, 28, 128, 92, {
     raio: 16,
-    brilho: azul ? 'rgba(14,165,233,0.35)' : 'rgba(249,115,22,0.35)',
-    borda: azul ? 'rgba(56,189,248,0.50)' : 'rgba(251,146,60,0.50)',
+    brilho: cores.brilhoPainel,
+    borda: cores.borda,
   });
-  texto(ctx, tr(def.rotulo), 72, 42, { fonte: FONTE_DISPLAY, tamanho: 9, cor, espaco: 2, peso: 700, largura: 116 });
+  texto(ctx, tr(def.rotulo), 72, 42, { fonte: FONTE_DISPLAY, tamanho: 9, cor: cores.secundaria, espaco: 2, peso: 700, largura: 116 });
   texto(ctx, valor, 72, 78, {
     fonte: FONTE_DISPLAY, peso: 700, tamanho: 64, cor, largura: 112,
-    brilho: azul ? 'rgba(56,189,248,0.7)' : 'rgba(251,146,60,0.7)',
+    brilho: cores.brilho,
   });
   texto(ctx, cortar(eu.Name, 16), 72, 108, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 12, largura: 112 });
 
@@ -1120,30 +1866,37 @@ const ESCALA_BOLA_KMH = 140;
 
 // ----- Cada tipo de botão tem sua função de desenho -----
 const DESENHOS = {
-  // ===== PLACAR =====
-  score(ctx) {
+  // ===== PLACAR ===== (apertar mostra o histórico de gols)
+  score(ctx, botao) {
     const toast = toastAtivo();
     if (toast) return desenharToast(ctx, toast);
+    const pagina = botao && botao.pagina > 0 ? Math.min(botao.pagina, totalPaginasGols()) : 0;
+    if (pagina > 0) return desenharHistoricoGols(ctx, pagina);
 
     fundoBase(ctx);
     cabecalho(ctx, tr('tPlacar'));
 
-    const azul = dados.times.find((t) => t.TeamNum === 0) || dados.times[0] || { Name: 'BLUE', Score: 0 };
-    const laranja = dados.times.find((t) => t.TeamNum === 1) || dados.times[1] || { Name: 'ORANGE', Score: 0 };
+    const equipe0 = equipeDaPartida(0) || { Score: 0 };
+    const equipe1 = equipeDaPartida(1) || { Score: 0 };
+    const cores0 = coresDaEquipe(0);
+    const cores1 = coresDaEquipe(1);
 
-    // Time azul (esquerda)
-    painel(ctx, 7, 28, 62, 80, { brilho: 'rgba(14,165,233,0.35)', borda: 'rgba(56,189,248,0.50)' });
-    texto(ctx, tr('time0'), 38, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.azul, espaco: 1.5, peso: 700 });
-    texto(ctx, Number(azul.Score) || 0, 38, 68, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 46, cor: COR.azul, brilho: 'rgba(56,189,248,0.7)', largura: 54 });
-    texto(ctx, nomeDoTimeNaPartida(0), 38, 96, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, largura: 54 });
+    // Equipe 0 (esquerda), na cor dela
+    painel(ctx, 7, 28, 62, 80, { brilho: cores0.brilhoPainel, borda: cores0.borda });
+    texto(ctx, nomeDoTimeNaPartida(0), 38, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: cores0.principal, espaco: 1.5, peso: 700, largura: 54, reticencias: true });
+    texto(ctx, Number(equipe0.Score) || 0, 38, 68, { fonte: FONTE_DISPLAY, peso: 700, tamanho: tamanhoComPop(0, 46), cor: cores0.principal, brilho: cores0.brilho, largura: 54 });
+    texto(ctx, tr('gols'), 38, 96, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 9, cor: cores0.secundaria, espaco: 2, largura: 54 });
 
-    // Time laranja (direita)
-    painel(ctx, 75, 28, 62, 80, { brilho: 'rgba(249,115,22,0.35)', borda: 'rgba(251,146,60,0.50)' });
-    texto(ctx, tr('time1'), 106, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: COR.laranja, espaco: 1.5, peso: 700 });
-    texto(ctx, Number(laranja.Score) || 0, 106, 68, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 46, cor: COR.laranja, brilho: 'rgba(251,146,60,0.7)', largura: 54 });
-    texto(ctx, nomeDoTimeNaPartida(1), 106, 96, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, largura: 54 });
+    // Equipe 1 (direita), na cor dela
+    painel(ctx, 75, 28, 62, 80, { brilho: cores1.brilhoPainel, borda: cores1.borda });
+    texto(ctx, nomeDoTimeNaPartida(1), 106, 40, { fonte: FONTE_DISPLAY, tamanho: 8, cor: cores1.principal, espaco: 1.5, peso: 700, largura: 54, reticencias: true });
+    texto(ctx, Number(equipe1.Score) || 0, 106, 68, { fonte: FONTE_DISPLAY, peso: 700, tamanho: tamanhoComPop(1, 46), cor: cores1.principal, brilho: cores1.brilho, largura: 54 });
+    texto(ctx, tr('gols'), 106, 96, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 9, cor: cores1.secundaria, espaco: 2, largura: 54 });
 
-    texto(ctx, nomeDaPlaylist(), 72, 126, { tamanho: 10, cor: COR.cinza, peso: 500, largura: 128 });
+    const rodapePlacar = (dados.traves[0] + dados.traves[1] > 0)
+      ? nomeDaPlaylist() + ' · ' + tr('traves', dados.traves[0], dados.traves[1])
+      : nomeDaPlaylist();
+    texto(ctx, rodapePlacar, 72, 126, { tamanho: 10, cor: COR.cinza, peso: 500, largura: 128 });
   },
 
   // ===== TEMPO =====
@@ -1151,14 +1904,26 @@ const DESENHOS = {
     fundoBase(ctx);
     cabecalho(ctx, tr(dados.overtime ? 'tProrrogacao' : 'tTempo'), { cor: dados.overtime ? COR.ambar : COR.cinza });
 
-    painel(ctx, 10, 28, 124, 58, { fundo: 'rgba(2, 6, 23, 0.92)', borda: '#1e293b', raio: 14 });
+    // Últimos 10 segundos: relógio vermelho pulsando. Prorrogação: borda dourada pulsante.
+    const ultimosSegundos = !dados.overtime && !dados.temVencedor && dados.segundos !== null && dados.segundos <= 10;
+    const pulso = 0.5 + 0.5 * Math.sin(Date.now() / 180);
+    painel(ctx, 10, 28, 124, 58, {
+      fundo: 'rgba(2, 6, 23, 0.92)', raio: 14,
+      borda: ultimosSegundos ? rgbaDe(COR.rosaForte, 0.35 + 0.6 * pulso)
+        : dados.overtime ? rgbaDe(COR.ambar, 0.35 + 0.6 * pulso) : '#1e293b',
+      larguraBorda: (ultimosSegundos || dados.overtime) ? 2.5 : 1.5,
+      brilho: ultimosSegundos ? rgbaDe(COR.rosaForte, 0.55 * pulso)
+        : dados.overtime ? rgbaDe(COR.ambar, 0.55 * pulso) : null,
+    });
     texto(ctx, formatarTempo(dados.segundos), 72, 58, {
       fonte: FONTE_DISPLAY, peso: 700, tamanho: 44, espaco: 1,
-      cor: dados.overtime ? COR.ambarClaro : COR.branco, largura: 112,
+      cor: ultimosSegundos ? COR.rosaForte : dados.overtime ? COR.ambarClaro : COR.branco, largura: 112,
+      brilho: ultimosSegundos ? rgbaDe(COR.rosaForte, 0.8 * pulso) : null, blur: 14,
     });
 
     let status = tr('emAndamento');
-    let corStatus = COR.azul;
+    const euTempo = meuJogador();
+    let corStatus = euTempo ? corDoTime(euTempo.TeamNum) : COR.cinzaClaro;
     if (dados.temVencedor) { status = tr('encerrada'); corStatus = COR.verde; }
     else if (dados.replay) { status = tr('replayGol'); corStatus = COR.ambar; }
     texto(ctx, status, 72, 102, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 11, cor: corStatus, espaco: 1.5, largura: 128 });
@@ -1177,8 +1942,9 @@ const DESENHOS = {
     fundoBase(ctx);
     cabecalho(ctx, tr('tMeusStats'));
 
-    const cor = eu.TeamNum === 1 ? COR.laranja : COR.azul;
-    const brilho = eu.TeamNum === 1 ? 'rgba(251,146,60,0.6)' : 'rgba(56,189,248,0.6)';
+    const cores = coresDaEquipe(eu.TeamNum === 1 ? 1 : 0);
+    const cor = cores.principal;
+    const brilho = rgbaDe(cor, 0.6);
     const topo = dados.jogadores.reduce((max, p) => Math.max(max, p.Score || 0), 0);
     const mvp = topo > 0 && (eu.Score || 0) === topo;
 
@@ -1212,7 +1978,7 @@ const DESENHOS = {
 
     fundoBase(ctx);
     cabecalho(ctx, tr('tBoost'));
-    texto(ctx, cortar(eu.Name, 20), 72, 34, { tamanho: 12, cor: COR.cinzaClaro, largura: 124 });
+    texto(ctx, cortar(eu.Name, 20), 72, 34, { tamanho: 12, cor: corDoTime(eu.TeamNum), largura: 124 });
 
     // O boost só vem quando o jogo envia o campo "Boost" para esse jogador
     if (typeof eu.Boost !== 'number') {
@@ -1225,7 +1991,18 @@ const DESENHOS = {
 
     const v = Math.min(100, Math.max(0, Math.round(eu.Boost)));
     const cor = v > 30 ? COR.ambar : COR.rosaForte;
-    texto(ctx, v + '%', 72, 72, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 46, cor, brilho: v > 30 ? 'rgba(251,191,36,0.55)' : 'rgba(244,63,94,0.55)', largura: 124 });
+    const pulsoBoost = 0.5 + 0.5 * Math.sin(Date.now() / 160);
+    if (v <= 20) { // boost baixo: moldura vermelha pulsando para chamar atenção
+      painel(ctx, 4, 4, TAMANHO - 8, TAMANHO - 8, {
+        raio: 16, fundo: 'rgba(0,0,0,0)', borda: rgbaDe(COR.rosaForte, 0.3 + 0.65 * pulsoBoost),
+        larguraBorda: 3, brilho: rgbaDe(COR.rosaForte, 0.6 * pulsoBoost),
+      });
+    }
+    texto(ctx, v + '%', 72, 72, {
+      fonte: FONTE_DISPLAY, peso: 700, tamanho: 46, cor, largura: 124,
+      brilho: v >= 100 ? 'rgba(251,191,36,0.95)' : v > 30 ? 'rgba(251,191,36,0.55)' : rgbaDe(COR.rosaForte, 0.35 + 0.6 * pulsoBoost),
+      blur: v >= 100 ? 22 : 12,
+    });
 
     // Barra de boost
     painel(ctx, 12, 98, 120, 14, { raio: 7, fundo: '#1e293b', borda: null });
@@ -1242,7 +2019,7 @@ const DESENHOS = {
 
     let rodape = tr('parado');
     let corRodape = COR.cinzaEscuro;
-    if (eu.bSupersonic) { rodape = tr('supersonico'); corRodape = COR.azul; }
+    if (eu.bSupersonic) { rodape = tr('supersonico'); corRodape = corDoTime(eu.TeamNum); }
     else if (eu.bBoosting) { rodape = tr('usandoBoost'); corRodape = COR.ambarClaro; }
     texto(ctx, rodape, 72, 128, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 10, cor: corRodape, espaco: 1.5 });
   },
@@ -1262,7 +2039,8 @@ const DESENHOS = {
     dados.eventos.forEach((e, i) => {
       const y = 38 + i * 21;
       painel(ctx, 6, y - 10, 132, 19, { raio: 6, fundo: 'rgba(2, 6, 23, 0.55)', borda: null });
-      ctx.fillStyle = e.cor;
+      // Cor calculada na hora de desenhar: segue a cor real da equipe do evento
+      ctx.fillStyle = e.extra && (e.extra.time === 0 || e.extra.time === 1) ? corDoTime(e.extra.time) : e.cor;
       caminhoArredondado(ctx, 8, y - 7, 3, 13, 1.5);
       ctx.fill();
       texto(ctx, textoDoEvento(e), 16, y, { tamanho: 11, cor: COR.branco, alinhar: 'left', largura: 84 });
@@ -1271,22 +2049,25 @@ const DESENHOS = {
   },
 
   // ===== NOVOS BOTÕES =====
-  scoreblue(ctx) { desenharPlacarTime(ctx, 0); },
-  scoreorange(ctx) { desenharPlacarTime(ctx, 1); },
+  scoreblue(ctx, botao) { desenharPlacarTime(ctx, 0, botao); },
+  scoreorange(ctx, botao) { desenharPlacarTime(ctx, 1, botao); },
   boostblue(ctx) { desenharBoostTime(ctx, 0); },
   boostorange(ctx) { desenharBoostTime(ctx, 1); },
   saves(ctx, botao) { desenharDefesas(ctx, botao); },
 
   // ===== VELOCIDADE DA BOLA (tempo real) =====
   ballspeed(ctx) {
+    const avisoTrave = avisoAtivo();
+    if (avisoTrave && avisoTrave.tipo === 'trave') return desenharToast(ctx, avisoTrave);
     fundoBase(ctx);
     cabecalho(ctx, tr('tBola'));
 
     const v = dados.bolaKmh === null ? 0 : Math.round(dados.bolaKmh);
     const maximo = Math.round(dados.bolaMax);
-    // A cor segue o último time que tocou na bola (sem toque ainda = branco)
-    const cor = dados.bolaTime === 0 ? COR.azul : dados.bolaTime === 1 ? COR.laranja : COR.branco;
-    const brilho = dados.bolaTime === 0 ? 'rgba(56,189,248,0.6)' : dados.bolaTime === 1 ? 'rgba(251,146,60,0.6)' : 'rgba(248,250,252,0.35)';
+    // A cor segue a equipe que tocou por último na bola (sem toque ainda = branco)
+    const coresBola = (dados.bolaTime === 0 || dados.bolaTime === 1) ? coresDaEquipe(dados.bolaTime) : null;
+    const cor = coresBola ? coresBola.principal : COR.branco;
+    const brilho = coresBola ? rgbaDe(cor, 0.6) : 'rgba(248,250,252,0.35)';
 
     texto(ctx, v, 72, 58, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 58, cor, brilho, largura: 124 });
     texto(ctx, tr('kmh'), 72, 88, { fonte: FONTE_DISPLAY, peso: 600, tamanho: 11, cor: COR.cinza, espaco: 2 });
@@ -1310,9 +2091,15 @@ const DESENHOS = {
 
     texto(ctx, tr('maxBola', maximo), 10, 128, { tamanho: 10, cor: COR.ambarClaro, peso: 600, alinhar: 'left', largura: 66 });
     if (dados.bolaTime === 0 || dados.bolaTime === 1) {
-      texto(ctx, tr(dados.bolaTime === 0 ? 'azul' : 'laranja'), 134, 128, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 10, cor, alinhar: 'right', espaco: 1, largura: 60 });
+      texto(ctx, nomeDoTimeNaPartida(dados.bolaTime), 134, 128, { fonte: FONTE_DISPLAY, peso: 700, tamanho: 10, cor, alinhar: 'right', espaco: 1, largura: 60, reticencias: true });
     }
   },
+
+  // ===== POSSE, CARRO, RANKING E SESSÃO =====
+  possession(ctx, botao) { desenharPosse(ctx, botao); },
+  carspeed(ctx) { desenharCarro(ctx); },
+  ranking(ctx, botao) { desenharRanking(ctx, botao); },
+  session(ctx, botao) { desenharSessao(ctx, botao); },
 };
 
 // ---------------------------------------------------------------------
@@ -1325,8 +2112,14 @@ const CHAVES_TITULO = {
   score: 'tPlacar', time: 'tTempo', playerstats: 'tMeusStats', boost: 'tBoost', events: 'tFeed',
   scoreblue: 'tPlacarAzul', scoreorange: 'tPlacarLaranja',
   boostblue: 'tBoostAzul', boostorange: 'tBoostLaranja', saves: 'tDefesas', ballspeed: 'tBola',
+  possession: 'tPosse', carspeed: 'tCarro', ranking: 'tRanking', session: 'tSessao',
 };
 function tituloDoBotao(tipo) {
+  // Botões de uma equipe mostram o nome da equipe da partida atual (ex.: PLACAR · <EQUIPE>)
+  if (tipo === 'scoreblue') return tr('tPlacar') + ' · ' + nomeDoTimeNaPartida(0);
+  if (tipo === 'scoreorange') return tr('tPlacar') + ' · ' + nomeDoTimeNaPartida(1);
+  if (tipo === 'boostblue') return tr('tBoost') + ' · ' + nomeDoTimeNaPartida(0);
+  if (tipo === 'boostorange') return tr('tBoost') + ' · ' + nomeDoTimeNaPartida(1);
   return tr(CHAVES_TITULO[tipo] || 'tRocketLeague');
 }
 
@@ -1342,21 +2135,47 @@ class RocketLeagueButton {
     this.context = context;
     this.actionType = actionType;
     this.ultimaImagem = ''; // para não reenviar a mesma imagem à toa
-    this.pagina = 0;        // botão Defesas: 0 = resumo, 1... = páginas do histórico
+    this.pagina = 0;        // página atual (históricos, ranking, sessão)
     this.paginaAte = 0;     // até quando a página do histórico fica aberta
+    this.modoPosse = 'partida'; // botão Posse: 'partida' ou 'minuto'
+    this.feedbackAte = 0;
+    this.ultimoToque = 0;       // para o toque duplo do botão Sessão
   }
 
-  // Chamado quando você aperta o botão (só o botão Defesas reage).
-  // 1º toque: histórico (página 1) -> próximos toques: próximas páginas -> depois volta ao resumo.
-  // Se ninguém tocar por 10 segundos, volta sozinho ao resumo.
+  // Chamado quando você aperta o botão. Cada tipo reage de um jeito:
+  //   Defesas/Placar: histórico paginado · Posse: alterna o modo
+  //   Meu Carro: zera a velocidade máxima · Ranking: próxima página
+  //   Sessão: alterna resumo/médias (toque duplo zera)
   aoApertar() {
-    if (this.actionType !== 'saves') return;
-    if (this.pagina === 0) this.pagina = 1;
-    else if (this.pagina < totalPaginasDefesas()) this.pagina++;
-    else this.pagina = 0;
-
-    this.paginaAte = Date.now() + TEMPO_HISTORICO_MS;
-    if (this.pagina > 0) setTimeout(() => this.voltarAoResumo(), TEMPO_HISTORICO_MS + 100);
+    const tipo = this.actionType;
+    if (tipo === 'saves' || tipo === 'score' || tipo === 'scoreblue' || tipo === 'scoreorange') {
+      const total = tipo === 'saves' ? totalPaginasDefesas() : totalPaginasGols();
+      if (this.pagina === 0) this.pagina = 1;
+      else if (this.pagina < total) this.pagina++;
+      else this.pagina = 0;
+      this.paginaAte = Date.now() + TEMPO_HISTORICO_MS;
+      if (this.pagina > 0) setTimeout(() => this.voltarAoResumo(), TEMPO_HISTORICO_MS + 100);
+    } else if (tipo === 'possession') {
+      this.modoPosse = this.modoPosse === 'minuto' ? 'partida' : 'minuto';
+    } else if (tipo === 'carspeed') {
+      dados.carroMax = 0;
+    } else if (tipo === 'ranking') {
+      const total = Math.max(1, Math.ceil(dados.jogadores.length / RANKING_POR_PAGINA));
+      this.pagina = (this.pagina + 1) % total;
+    } else if (tipo === 'session') {
+      const agora = Date.now();
+      if (agora - this.ultimoToque < 800) { // toque duplo: zera a sessão
+        dados.sessao = { partidas: 0, vitorias: 0, derrotas: 0, pontos: 0, gols: 0, assist: 0, defesas: 0, chutes: 0, toques: 0, demos: 0, ultimaContada: dados.sessao.ultimaContada };
+        this.pagina = 0;
+        this.feedbackAte = agora + 2000;
+        setTimeout(() => this.draw(), 2100);
+      } else {
+        this.pagina = this.pagina > 0 ? 0 : 1;
+      }
+      this.ultimoToque = agora;
+    } else {
+      return;
+    }
     this.draw(); // responde na hora ao toque
   }
 
@@ -1378,7 +2197,20 @@ class RocketLeagueButton {
     let canvasFinal = canvas;
 
     try {
-      if (!desenhar || !dados.partidaAtiva) {
+      const aviso = avisoAtivo();
+      const contando = (dados.contagem && Date.now() < dados.contagem.ate) || Date.now() < dados.vaiAte;
+      // Botões que funcionam mesmo fora de partida
+      const semPartida = this.actionType === 'session';
+      if (!dados.conectado) {
+        // Jogo fechado: DESCONECTADO em todos os botões
+        desenharEspera(ctx, titulo);
+      } else if (dados.partidaAtiva && dados.avisosTodos && aviso) {
+        // Opção ligada: o aviso aparece em TODOS os botões ao mesmo tempo
+        desenharToast(ctx, aviso);
+      } else if (dados.partidaAtiva && contando && this.actionType === 'time') {
+        // Contagem do kickoff e o "VAI!": só no botão Tempo
+        desenharContagem(ctx);
+      } else if (!desenhar || (!dados.partidaAtiva && !semPartida)) {
         desenharEspera(ctx, titulo);
       } else {
         desenhar(ctx, this);
@@ -1462,43 +2294,66 @@ function aplicarParametros(context, param, emTempoReal) {
     idioma = anterior.idioma;
     idiomaEm = anterior.idiomaEm;
   }
+  // Opção "avisos em todos os botões" (vale a escolha mais recente, igual ao idioma)
+  let avisosTodos = param.alertsAll === 'sim' ? true : param.alertsAll === 'nao' ? false : null;
+  let avisosTodosEm = avisosTodos !== null ? Number(param.alertsAllAt) || 0 : 0;
+  if (anterior && anterior.avisosTodosEm > avisosTodosEm) {
+    avisosTodos = anterior.avisosTodos;
+    avisosTodosEm = anterior.avisosTodosEm;
+  }
   configsPorBotao[context] = {
     nome: String(param.playerName || '').trim(),
     idioma,
     idiomaEm,
+    avisosTodos,
+    avisosTodosEm,
     quando: Date.now(),
   };
   const idiomaEmAntes = dados.idiomaEm;
+  const avisosEmAntes = dados.avisosTodosEm;
   recalcularConfiguracao();
-  // Idioma novo escolhido agora: grava também nos outros botões, para não se perder
+  // Escolha nova agora: grava também nos outros botões, para não se perder
   // se você remover o botão onde escolheu.
-  if (emTempoReal && dados.idiomaEm > idiomaEmAntes) repassarIdioma(context);
+  if (emTempoReal && (dados.idiomaEm > idiomaEmAntes || dados.avisosTodosEm > avisosEmAntes)) {
+    repassarConfiguracao(context);
+  }
 }
 
 function recalcularConfiguracao() {
   let melhor = null;
   let melhorIdioma = null;
+  let melhorAvisos = null;
   for (const ctx in configsPorBotao) {
     const c = configsPorBotao[ctx];
     // vale o último nome digitado em qualquer botão
     if (c.nome && (!melhor || c.quando > melhor.quando)) melhor = c;
     // vale o idioma escolhido por último (pela data gravada junto com ele)
     if (c.idioma && c.idiomaEm > 0 && (!melhorIdioma || c.idiomaEm > melhorIdioma.idiomaEm)) melhorIdioma = c;
+    // idem para a opção de avisos em todos os botões
+    if (c.avisosTodos !== null && c.avisosTodos !== undefined && c.avisosTodosEm > 0
+      && (!melhorAvisos || c.avisosTodosEm > melhorAvisos.avisosTodosEm)) melhorAvisos = c;
   }
   dados.nomeConfigurado = melhor ? melhor.nome : '';
   dados.idioma = melhorIdioma ? melhorIdioma.idioma : 'pt'; // nunca escolheu = português
   dados.idiomaEm = melhorIdioma ? melhorIdioma.idiomaEm : 0;
+  dados.avisosTodos = melhorAvisos ? melhorAvisos.avisosTodos : false; // padrão: só no botão do assunto
+  dados.avisosTodosEm = melhorAvisos ? melhorAvisos.avisosTodosEm : 0;
 
   pedirRedesenho();
 }
 
-// Grava o idioma escolhido em todos os outros botões do deck
-function repassarIdioma(origem) {
+// Grava idioma e opção de avisos em todos os outros botões do deck
+function repassarConfiguracao(origem) {
   for (const ctx in ACTIONS) {
     if (ctx === origem) continue;
     const atual = paramsPorBotao[ctx] || {};
-    if (atual.language === dados.idioma && Number(atual.languageAt) === dados.idiomaEm) continue;
-    const novo = Object.assign({}, atual, { language: dados.idioma, languageAt: dados.idiomaEm });
+    const avisos = dados.avisosTodos ? 'sim' : 'nao';
+    if (atual.language === dados.idioma && Number(atual.languageAt) === dados.idiomaEm
+      && atual.alertsAll === avisos && Number(atual.alertsAllAt) === dados.avisosTodosEm) continue;
+    const novo = Object.assign({}, atual, {
+      language: dados.idioma, languageAt: dados.idiomaEm,
+      alertsAll: avisos, alertsAllAt: dados.avisosTodosEm,
+    });
     try {
       $UD.sendParamFromPlugin(novo, ctx);
       paramsPorBotao[ctx] = novo;
@@ -1561,7 +2416,8 @@ function montarDiagnostico() {
   }
 
   return {
-    versao: 'diag-13',
+    versao: 'diag-14',
+    avisosTodos: dados.avisosTodos,
     idioma: dados.idioma,
     idiomaEm: dados.idiomaEm,
     endereco: dados.urlAtual,
